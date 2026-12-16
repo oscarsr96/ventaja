@@ -36,6 +36,44 @@ FIGURE_FIGSIZE = (7.0, 3.0)
 FIGURE_DPI = 150
 _WINDOW_VERDICTS = ("late", "during")
 _HALF_STEP = CURVE_STEP_FRAMES / 2  # spans cover each sampled row's interval: width = duration
+# The clips sit on the web app's dark card (ADR-0011): same background, ink and rule colours.
+DARK_STYLE: dict[str, Any] = {
+    "figure.facecolor": "#161d25",
+    "axes.facecolor": "#161d25",
+    "savefig.facecolor": "#161d25",
+    "text.color": "#e6eaef",
+    "axes.labelcolor": "#e6eaef",
+    "axes.edgecolor": "#93a0ad",
+    "xtick.color": "#93a0ad",
+    "ytick.color": "#93a0ad",
+    "grid.color": "#93a0ad",
+    "legend.edgecolor": "#2b3540",
+}
+_LIGHT = {
+    "best": "navy",
+    "here": "grey",
+    "pass": "seagreen",
+    "other": "lightgrey",
+    "mark": "black",
+    "window": 0.25,
+}
+_DARK = {
+    "best": "#7fa7ff",
+    "here": "#93a0ad",
+    "pass": "#3ecf74",
+    "other": "#3a4654",
+    "mark": "#e6eaef",
+    "window": 0.14,
+}
+
+
+def _palette() -> dict[str, Any]:
+    """Curve colours for the active style: light by default, ``_DARK`` under ``DARK_STYLE``."""
+    from matplotlib import rcParams
+    from matplotlib.colors import to_rgb
+
+    r, g, b = to_rgb(rcParams["axes.facecolor"])
+    return _DARK if 0.299 * r + 0.587 * g + 0.114 * b < 0.5 else _LIGHT
 
 
 def curve_of_shot(
@@ -105,7 +143,7 @@ def _shade_other_runs(
         ax.axvspan(
             (start - release - _HALF_STEP) / FPS,
             (end - release + _HALF_STEP) / FPS,
-            color="lightgrey",
+            color=_palette()["other"],
             alpha=0.6,
             lw=0,
             label=label,
@@ -137,17 +175,22 @@ def plot_curve(
     ax.tick_params(labelsize=7)
     ax.grid(alpha=0.25, lw=0.5)
     release = _release(curve)
+    colors = _palette()
     if release is not None:
-        ax.plot(*_broken(curve, "best_value"), color="navy", lw=1.8, label="best option")
+        ax.plot(*_broken(curve, "best_value"), color=colors["best"], lw=1.8, label="best option")
         ax.plot(
             *_broken(curve, "handler_shot_value"),
-            color="grey",
+            color=colors["here"],
             ls=":",
             lw=1.3,
             label="shot from here",
         )
         ax.plot(
-            *_broken(curve, "best_pass_value"), color="seagreen", ls="--", lw=1.3, label="best pass"
+            *_broken(curve, "best_pass_value"),
+            color=colors["pass"],
+            ls="--",
+            lw=1.3,
+            label="best pass",
         )
     ax.axhline(summary.shot_value, color="crimson", lw=1.0, label="shot taken")
     if release is not None:
@@ -162,13 +205,13 @@ def plot_curve(
             (summary.window_start - release - _HALF_STEP) / FPS,
             (summary.window_end - release + _HALF_STEP) / FPS,
             color="orange",
-            alpha=0.25,
+            alpha=colors["window"],
             lw=0,
             label="advantage window",
         )
     if release is not None:
-        ax.axvline((decision_frame - release) / FPS, color="black", ls="--", lw=1.0)
-        ax.axvline(0.0, color="dimgrey", lw=1.0)
+        ax.axvline((decision_frame - release) / FPS, color=colors["mark"], ls="--", lw=1.0)
+        ax.axvline(0.0, color=colors["here"], lw=1.0)
         top = Y_RANGE[1] * 0.97
         ax.text(
             (decision_frame - release) / FPS, top, "decision ", fontsize=6, ha="right", va="top"
@@ -192,6 +235,7 @@ def render_clip(
     fps: int = 12,
     labels: Mapping[int, str] | None = None,
     handler_name: str | None = None,
+    dark: bool = True,
 ) -> Path:
     """Animate a shot's possession with its advantage curve underneath; returns ``out``.
 
@@ -199,13 +243,43 @@ def render_clip(
     decision frame); the curve panel is ``plot_curve``, drawn once, with a marker that follows
     the clip's frame. The title is the English headline (a late window of another handler
     names him: ``handler_name``, else his id) plus the decision's ``shot_id · rule · clock ·
-    cost`` line. Raises NoTrackingError if no frame is tracked.
+    cost`` line. ``dark`` (default) draws it in ``DARK_STYLE``, to match the web app; pass
+    ``False`` for the light figure. Raises NoTrackingError if no frame is tracked.
     """
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    with plt.style.context(DARK_STYLE if dark else {}):
+        return _render_clip(
+            plt,
+            aligner,
+            decision,
+            curve,
+            summary,
+            out,
+            before_s,
+            after_s,
+            fps,
+            labels,
+            handler_name,
+        )
+
+
+def _render_clip(
+    plt: Any,
+    aligner: Aligner,
+    decision: Decision,
+    curve: pl.DataFrame,
+    summary: CurveSummary,
+    out: Path,
+    before_s: float,
+    after_s: float,
+    fps: int,
+    labels: Mapping[int, str] | None,
+    handler_name: str | None,
+) -> Path:
     frames = clip_frames(aligner, decision, before_s, after_s, fps)
     fig, (ax_court, ax_curve) = plt.subplots(
         2, 1, figsize=CLIP_FIGSIZE, gridspec_kw={"height_ratios": [6.4, 2.2]}

@@ -132,10 +132,11 @@ def draw_frame(
     at_decision: bool,
 ) -> list[Any]:
     """Draw the moving layer of one frame and return its artists (removed afterwards)."""
-    from matplotlib import colormaps
+    from matplotlib import colormaps, rcParams
     from matplotlib.colors import Normalize
 
     cmap, norm = colormaps["viridis"], Normalize(*VALUE_RANGE)
+    ink, paper = rcParams["text.color"], rcParams["axes.facecolor"]  # black/white by default
     by_player: dict[int, Option] = {o.player_id: o for o in decision.options}
     artists: list[Any] = []
     off = snap.offense
@@ -150,7 +151,7 @@ def draw_frame(
             [p.y for p in off],
             s=140,
             c=colors,
-            edgecolors=["black" if s else "white" for s in shooter],
+            edgecolors=[ink if s else paper for s in shooter],
             linewidths=[2.5 if s else 0.8 for s in shooter],
             zorder=4,
         )
