@@ -38,7 +38,7 @@ def reel_rankings(
         for r in table.iter_rows(named=True):
             typer.echo(
                 f"{r['rank']:>3} {r['shot_id']:<20} {r['shooter'][:24]:<24} "
-                f"{fmt(r[_METRIC[kind]], '.2f'):>6}  {r['headline_es']}"
+                f"{fmt(r[_METRIC[kind]], '.2f'):>6}  {r['headline_en']}"
             )
 
 

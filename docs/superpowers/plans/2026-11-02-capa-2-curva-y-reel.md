@@ -48,7 +48,7 @@ src/ventaja/
   reel.py                  # rankings(), build_reel()
   cli.py                   # + curves build|show|plot ; clip ; reel rankings|build
 artifacts/curves/{game}.parquet, {game}.summary.parquet
-docs/decisions/0006-curva-de-ventaja-y-reel.md
+docs/decisions/0006-advantage-curve-and-reel.md
 docs/figures/curve-<shot_id>.png              # candidata a figura 2
 docs/reel/2026-11/index.md                    # rankings con titulares (GIFs ignorados por git)
 tests/test_handler.py test_curve.py test_clip.py test_reel.py
@@ -145,7 +145,7 @@ Helper `decision_with(**overrides)` en `tests/helpers.py` que construye una `Dec
 ### Task 3: Artefactos de curvas, carga, vistas y CLI
 
 **Files:**
-- Create: `artifacts/curves/{10 partidos}.parquet` y `{10}.summary.parquet`, `docs/decisions/0006-curva-de-ventaja-y-reel.md`
+- Create: `artifacts/curves/{10 partidos}.parquet` y `{10}.summary.parquet`, `docs/decisions/0006-advantage-curve-and-reel.md`
 - Modify: `src/ventaja/decision/curve.py`, `src/ventaja/data/load.py`, `src/ventaja/data/duck.py`, `src/ventaja/config.py`, `src/ventaja/cli.py`, `tests/test_curve.py`, `tests/test_realdata.py`
 
 **Interfaces:**
@@ -222,7 +222,7 @@ def test_reel_never_renders_excluded():  # sintético: una fila excluded nunca l
 ### Task 6: Cierre de la capa
 
 **Files:**
-- Modify: `README.md`, `CLAUDE.md`, `.github/workflows/ci.yml`, `tests/test_realdata.py`, `docs/decisions/0006-curva-de-ventaja-y-reel.md` (cifras finales del reel)
+- Modify: `README.md`, `CLAUDE.md`, `.github/workflows/ci.yml`, `tests/test_realdata.py`, `docs/decisions/0006-advantage-curve-and-reel.md` (cifras finales del reel)
 
 - [ ] **Step 1: README** (inglés, ≤ 800 palabras en esta capa; tope final 1 000): sección "Lost moments" con la definición en dos frases (curva, pico, ventana, veredicto), la figura `docs/figures/curve-<shot_id>.png` como figura 2 provisional (la figura 1 sigue siendo el visor de decisión; el README de entrega decidirá cuál de las dos queda), los comandos `ventaja curves show`, `ventaja clip`, `ventaja reel rankings`, y las cifras reales de veredictos (porcentaje on_time/late/early) en una frase; nota de que `artifacts/curves/` viene en el repo y cómo regenerarlo.
 - [ ] **Step 2: CLAUDE.md**: comandos nuevos; `artifacts/curves/` en la regla de artefactos derivados; `value/params.py` sigue siendo el único sitio de constantes (capa 2 incluida).

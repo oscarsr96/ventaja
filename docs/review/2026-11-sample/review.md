@@ -1,16 +1,16 @@
-# Revisión en vivo de la capa 1 — muestra de posesiones
+# Live review of layer 1 — sample of possessions
 
-- Fecha: 2026-11-02
-- Partidos: 114086, 114099, 114169, 114234, 114243, 178442, 179612, 184439, 188630, 191313
-- Muestra: n 20 (pedidos 20), seed 7; por regla: gather 10, last_dribble 6, touch_start 4
-- Tiros válidos de partida por regla: gather 702, last_dribble 382, touch_start 267
-- Modelo: entrenado el 2026-11-02T16:32:43+00:00 con [114086, 114099, 114169, 114234, 114243, 178442, 179612, 184439, 188630, 191313]
+- Date: 2026-11-02
+- Games: 114086, 114099, 114169, 114234, 114243, 178442, 179612, 184439, 188630, 191313
+- Sample: n 20 (20 requested), seed 7; by rule: gather 10, last_dribble 6, touch_start 4
+- Valid shots to draw from, by rule: gather 702, last_dribble 382, touch_start 267
+- Model: trained on 2026-11-02T16:32:43+00:00 with [114086, 114099, 114169, 114234, 114243, 178442, 179612, 184439, 188630, 191313]
 
-Leyenda: atacantes coloreados por el valor ajustado de su opción (viridis, 0,6-1,5 pts), defensores en gris, balón naranja, tirador con borde negro. En el frame de decisión la animación se congela 1 s: círculos huecos en la posición proyectada de cada receptor y flecha roja a la mejor alternativa. En la tabla, `*` es el tirador y `>` la mejor alternativa.
+Legend: attackers colored by the adjusted value of their option (viridis, 0.6-1.5 pts), defenders in gray, ball in orange, shooter with a black edge. At the decision frame the animation freezes for 1 s: hollow circles at the projected position of each receiver and a red arrow to the best alternative. In the table, `*` is the shooter and `>` the best alternative.
 
 ## 1. shot-114086-2-57
 
-regla last_dribble · frame de decisión 54900 · lanzamiento 54930 · reloj 6.4 s · coste 0.496 · good_read no · confidence 1.0
+rule last_dribble · decision frame 54900 · release 54930 · shot clock 6.4 s · cost 0.496 · good_read no · confidence 1.0
 
 ![shot-114086-2-57](shot-114086-2-57.gif)
 
@@ -23,15 +23,15 @@ regla last_dribble · frame de decisión 54900 · lanzamiento 54930 · reloj 6.4
       19426 pass  mid_range         0.34  0.684  0.40  0.274 other       Kur Kuath
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: 
+Comment: 
 
 ## 2. shot-114086-2-60
 
-regla gather · frame de decisión 59035 · lanzamiento 59045 · reloj 5.4 s · coste 0.663 · good_read no · confidence 1.0
+rule gather · decision frame 59035 · release 59045 · shot clock 5.4 s · cost 0.663 · good_read no · confidence 1.0
 
 ![shot-114086-2-60](shot-114086-2-60.gif)
 
@@ -44,15 +44,15 @@ regla gather · frame de decisión 59035 · lanzamiento 59045 · reloj 5.4 s · 
       19426 pass  paint_non_ra      0.46  0.925  0.40  0.370 post        Kur Kuath
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: 
+Comment: 
 
 ## 3. shot-114086-3-68
 
-regla last_dribble · frame de decisión 71230 · lanzamiento 71274 · reloj 5.6 s · coste 0.445 · good_read no · confidence 1.0
+rule last_dribble · decision frame 71230 · release 71274 · shot clock 5.6 s · cost 0.445 · good_read no · confidence 1.0
 
 ![shot-114086-3-68](shot-114086-3-68.gif)
 
@@ -65,15 +65,15 @@ regla last_dribble · frame de decisión 71230 · lanzamiento 71274 · reloj 5.6
       19426 pass  paint_non_ra      0.48  0.965  0.40  0.386 post        Kur Kuath
 ```
 
-Frame de decisión: ok / mal → mal: cuando marca los pasos en la entrada
+Decision frame: ok / wrong → wrong: when he takes his steps on the layup
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: 
+Comment: 
 
 ## 4. shot-114086-4-102
 
-regla last_dribble · frame de decisión 100737 · lanzamiento 100764 · reloj 12.7 s · coste 0.000 · good_read sí · confidence 1.0
+rule last_dribble · decision frame 100737 · release 100764 · shot clock 12.7 s · cost 0.000 · good_read yes · confidence 1.0
 
 ![shot-114086-4-102](shot-114086-4-102.gif)
 
@@ -86,15 +86,15 @@ regla last_dribble · frame de decisión 100737 · lanzamiento 100764 · reloj 1
       59136 pass  mid_range         0.23  0.464  0.40  0.186 other       Gytis Radzevicius
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok: en este caso la accion es la mejor decision
+Valued options: ok / wrong → ok: in this case the action is the best decision
 
-Comentario: el pase fuera esta tapado por linea de pase
+Comment: the kick-out pass is covered in the passing lane
 
 ## 5. shot-114169-1-33
 
-regla gather · frame de decisión 27407 · lanzamiento 27417 · reloj 15.7 s · coste 0.538 · good_read no · confidence 1.0
+rule gather · decision frame 27407 · release 27417 · shot clock 15.7 s · cost 0.538 · good_read no · confidence 1.0
 
 ![shot-114169-1-33](shot-114169-1-33.gif)
 
@@ -107,15 +107,15 @@ regla gather · frame de decisión 27407 · lanzamiento 27417 · reloj 15.7 s ·
       24504 pass  above_break_3     0.26  0.771  0.40  0.308 other       Jonah Radebaugh
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: 
+Comment: 
 
 ## 6. shot-114234-1-25
 
-regla last_dribble · frame de decisión 21180 · lanzamiento 21225 · reloj 20.5 s · coste 0.462 · good_read no · confidence 0.7
+rule last_dribble · decision frame 21180 · release 21225 · shot clock 20.5 s · cost 0.462 · good_read no · confidence 0.7
 
 ![shot-114234-1-25](shot-114234-1-25.gif)
 
@@ -128,15 +128,15 @@ regla last_dribble · frame de decisión 21180 · lanzamiento 21225 · reloj 20.
       59104 pass  backcourt         0.06  0.167  0.24  0.040 other       Dominik Mavra
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: jugador con balon no puede ver la llegada del compañero abierto en el triple
+Comment: the ball handler cannot see the open teammate arriving at the three-point line
 
 ## 7. shot-114234-4-134
 
-regla touch_start · frame de decisión 140300 · lanzamiento 140357 · reloj 5.3 s · coste 0.000 · good_read sí · confidence 1.0
+rule touch_start · decision frame 140300 · release 140357 · shot clock 5.3 s · cost 0.000 · good_read yes · confidence 1.0
 
 ![shot-114234-4-134](shot-114234-4-134.gif)
 
@@ -149,15 +149,15 @@ regla touch_start · frame de decisión 140300 · lanzamiento 140357 · reloj 5.
       28410 pass  mid_range         0.37  0.730  0.40  0.292 extra_pass  Francisco Alonso
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: la mejor accion es la ejecutada, hay dos defensores en la zona para dar el pase
+Comment: the best action is the one taken, there are two defenders in the paint for the pass
 
 ## 8. shot-114243-4-140
 
-regla gather · frame de decisión 132131 · lanzamiento 132141 · reloj 3.5 s · coste 0.143 · good_read no · confidence 1.0
+rule gather · decision frame 132131 · release 132141 · shot clock 3.5 s · cost 0.143 · good_read no · confidence 1.0
 
 ![shot-114243-4-140](shot-114243-4-140.gif)
 
@@ -170,15 +170,15 @@ regla gather · frame de decisión 132131 · lanzamiento 132141 · reloj 3.5 s �
       25271 pass  mid_range         0.26  0.528  0.38  0.202 extra_pass  Elias Valtonen
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: el pase es arriesgado
+Comment: the pass is risky
 
 ## 9. shot-114243-4-155
 
-regla touch_start · frame de decisión 144791 · lanzamiento 144829 · reloj 7.1 s · coste 0.000 · good_read sí · confidence 0.8
+rule touch_start · decision frame 144791 · release 144829 · shot clock 7.1 s · cost 0.000 · good_read yes · confidence 0.8
 
 ![shot-114243-4-155](shot-114243-4-155.gif)
 
@@ -191,15 +191,15 @@ regla touch_start · frame de decisión 144791 · lanzamiento 144829 · reloj 7.
       59219 pass  mid_range         0.37  0.743  0.40  0.297 extra_pass  Beka Burjanadze
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: buena decision
+Comment: good decision
 
 ## 10. shot-179612-2-40
 
-regla gather · frame de decisión 28455 · lanzamiento 28465 · reloj 12.8 s · coste 0.014 · good_read no · confidence 1.0
+rule gather · decision frame 28455 · release 28465 · shot clock 12.8 s · cost 0.014 · good_read no · confidence 1.0
 
 ![shot-179612-2-40](shot-179612-2-40.gif)
 
@@ -212,15 +212,15 @@ regla gather · frame de decisión 28455 · lanzamiento 28465 · reloj 12.8 s ·
       35475 pass  mid_range         0.34  0.673  0.72  0.482 extra_pass  Isaac Nogues
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: buena decision
+Comment: good decision
 
 ## 11. shot-179612-3-82
 
-regla gather · frame de decisión 68770 · lanzamiento 68780 · reloj 13.2 s · coste 0.078 · good_read no · confidence 1.0
+rule gather · decision frame 68770 · release 68780 · shot clock 13.2 s · cost 0.078 · good_read no · confidence 1.0
 
 ![shot-179612-3-82](shot-179612-3-82.gif)
 
@@ -233,15 +233,15 @@ regla gather · frame de decisión 68770 · lanzamiento 68780 · reloj 13.2 s ·
       59140 pass  mid_range         0.30  0.606  0.20  0.120 other       Josep Puerto
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: jugador 0 esta defendido
+Comment: player 0 is guarded
 
 ## 12. shot-179612-4-140
 
-regla gather · frame de decisión 134275 · lanzamiento 134285 · reloj 12.4 s · coste 0.041 · good_read no · confidence 1.0
+rule gather · decision frame 134275 · release 134285 · shot clock 12.4 s · cost 0.041 · good_read no · confidence 1.0
 
 ![shot-179612-4-140](shot-179612-4-140.gif)
 
@@ -254,15 +254,15 @@ regla gather · frame de decisión 134275 · lanzamiento 134285 · reloj 12.4 s 
       24056 pass  mid_range         0.24  0.483  1.00  0.483 other       Killian Tillie
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: buen tiro
+Comment: good shot
 
 ## 13. shot-184439-1-20
 
-regla touch_start · frame de decisión 14745 · lanzamiento 14769 · reloj 7.2 s · coste 0.327 · good_read no · confidence 1.0
+rule touch_start · decision frame 14745 · release 14769 · shot clock 7.2 s · cost 0.327 · good_read no · confidence 1.0
 
 ![shot-184439-1-20](shot-184439-1-20.gif)
 
@@ -275,15 +275,15 @@ regla touch_start · frame de decisión 14745 · lanzamiento 14769 · reloj 7.2 
       59115 pass  corner_3          0.37  1.123  0.40  0.449 open_corner Thomas Scrubb
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: 
+Comment: 
 
 ## 14. shot-188630-1-28
 
-regla touch_start · frame de decisión 23320 · lanzamiento 23335 · reloj 10.0 s · coste 0.000 · good_read sí · confidence 1.0
+rule touch_start · decision frame 23320 · release 23335 · shot clock 10.0 s · cost 0.000 · good_read yes · confidence 1.0
 
 ![shot-188630-1-28](shot-188630-1-28.gif)
 
@@ -296,15 +296,15 @@ regla touch_start · frame de decisión 23320 · lanzamiento 23335 · reloj 10.0
       35402 pass  mid_range         0.20  0.402  0.40  0.161 other       Nico Brussino
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: no entiendo esta jugada
+Comment: I don't understand this play
 
 ## 15. shot-188630-4-104
 
-regla gather · frame de decisión 93357 · lanzamiento 93367 · reloj 11.1 s · coste 0.063 · good_read no · confidence 1.0
+rule gather · decision frame 93357 · release 93367 · shot clock 11.1 s · cost 0.063 · good_read no · confidence 1.0
 
 ![shot-188630-4-104](shot-188630-4-104.gif)
 
@@ -317,15 +317,15 @@ regla gather · frame de decisión 93357 · lanzamiento 93367 · reloj 11.1 s ·
       31539 pass  above_break_3     0.33  0.980  0.27  0.262 extra_pass  Chimezie Metu
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: jugador 9 está defendido
+Comment: player 9 is guarded
 
 ## 16. shot-191313-1-10
 
-regla last_dribble · frame de decisión 6580 · lanzamiento 6609 · reloj 18.7 s · coste 0.731 · good_read no · confidence 1.0
+rule last_dribble · decision frame 6580 · release 6609 · shot clock 18.7 s · cost 0.731 · good_read no · confidence 1.0
 
 ![shot-191313-1-10](shot-191313-1-10.gif)
 
@@ -338,15 +338,15 @@ regla last_dribble · frame de decisión 6580 · lanzamiento 6609 · reloj 18.7 
       59103 pass  mid_range         0.31  0.622  0.40  0.249 other       Dragan Apic
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: 
+Comment: 
 
 ## 17. shot-191313-2-46
 
-regla gather · frame de decisión 37615 · lanzamiento 37625 · reloj 5.4 s · coste 0.797 · good_read no · confidence 1.0
+rule gather · decision frame 37615 · release 37625 · shot clock 5.4 s · cost 0.797 · good_read no · confidence 1.0
 
 ![shot-191313-2-46](shot-191313-2-46.gif)
 
@@ -359,15 +359,15 @@ regla gather · frame de decisión 37615 · lanzamiento 37625 · reloj 5.4 s · 
       59107 pass  above_break_3     0.33  0.989  0.40  0.396 extra_pass  Aleksandar Aranitovic
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → mal
+Valued options: ok / wrong → wrong
 
-Comentario: pase al dorsal 47
+Comment: pass to number 47
 
 ## 18. shot-191313-4-122
 
-regla last_dribble · frame de decisión 103185 · lanzamiento 103215 · reloj 9.7 s · coste 0.288 · good_read no · confidence 0.9
+rule last_dribble · decision frame 103185 · release 103215 · shot clock 9.7 s · cost 0.288 · good_read no · confidence 0.9
 
 ![shot-191313-4-122](shot-191313-4-122.gif)
 
@@ -380,15 +380,15 @@ regla last_dribble · frame de decisión 103185 · lanzamiento 103215 · reloj 9
       58474 pass  above_break_3     0.25  0.743  0.40  0.297 other       DeWayne Russell
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → ok
+Valued options: ok / wrong → ok
 
-Comentario: 
+Comment: 
 
 ## 19. shot-191313-4-127
 
-regla gather · frame de decisión 110332 · lanzamiento 110342 · reloj 7.9 s · coste 0.342 · good_read no · confidence 1.0
+rule gather · decision frame 110332 · release 110342 · shot clock 7.9 s · cost 0.342 · good_read no · confidence 1.0
 
 ![shot-191313-4-127](shot-191313-4-127.gif)
 
@@ -401,15 +401,15 @@ regla gather · frame de decisión 110332 · lanzamiento 110342 · reloj 7.9 s �
       59107 pass  mid_range         0.21  0.417  0.40  0.167 other       Aleksandar Aranitovic
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → mal
+Valued options: ok / wrong → wrong
 
-Comentario: pase a dorsal 37
+Comment: pass to number 37
 
 ## 20. shot-191313-4-137
 
-regla gather · frame de decisión 131180 · lanzamiento 131190 · reloj 20.9 s · coste 0.134 · good_read no · confidence 1.0
+rule gather · decision frame 131180 · release 131190 · shot clock 20.9 s · cost 0.134 · good_read no · confidence 1.0
 
 ![shot-191313-4-137](shot-191313-4-137.gif)
 
@@ -422,8 +422,8 @@ regla gather · frame de decisión 131180 · lanzamiento 131190 · reloj 20.9 s 
       59205 pass  mid_range         0.38  0.759  0.40  0.304 other       Santiago Yusta
 ```
 
-Frame de decisión: ok / mal → ok
+Decision frame: ok / wrong → ok
 
-Opciones valoradas: ok / mal → mal
+Valued options: ok / wrong → wrong
 
-Comentario: tiro precipitado
+Comment: rushed shot

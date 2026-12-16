@@ -252,9 +252,13 @@ def test_player_cards_cover_every_shooter(real_settings: Settings, tmp_path: Pat
     assert small.height == 124 and full.height == 66
     assert not small["phrase_es"].str.contains("coste").any()
     assert not small["phrase_en"].str.contains("cost").any()
+    assert full["phrase_en"].str.contains("his cost is highest with").sum() == 57
     assert full["phrase_es"].str.contains("su coste es más alto con").sum() == 57
-    late = full.filter(pl.col("phrase_es").str.contains("tiende a tirar"))
+    late = full.filter(pl.col("phrase_en").str.contains("tends to shoot"))
     assert late.height == 17
+    assert late["player_id"].to_list() == (
+        full.filter(pl.col("phrase_es").str.contains("tiende a tirar"))["player_id"].to_list()
+    )
     assert not late["name"].is_in(["Chris Duarte", "Kevin Punter", "Dylan Ennis"]).any()
 
 

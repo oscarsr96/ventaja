@@ -39,8 +39,8 @@ ventaja/
   uv.lock
   LICENSE.md  README.md  CLAUDE.md  .gitignore
   .github/workflows/ci.yml  # lint+types+tests en cada push; job pipeline con 1 partido; cron semanal con 10
-  docs/decisions/0001-orientacion-del-tracking.md
-  docs/decisions/0002-raw-build-y-artefactos.md
+  docs/decisions/0001-tracking-orientation.md
+  docs/decisions/0002-raw-build-and-artifacts.md
   scripts/make_fixture.py   # genera tests/fixtures/114243 desde los datos brutos
   src/ventaja/
     __init__.py             # __version__
@@ -97,7 +97,7 @@ Layout del directorio *build* (`build_dir`):
 ### Task 1: Esqueleto del repo, calidad y CI
 
 **Files:**
-- Create: `pyproject.toml`, `.gitignore`, `LICENSE.md`, `README.md`, `CLAUDE.md`, `src/ventaja/__init__.py`, `src/ventaja/cli.py`, `tests/test_cli.py`, `.github/workflows/ci.yml`, `docs/decisions/0000-plantilla.md`
+- Create: `pyproject.toml`, `.gitignore`, `LICENSE.md`, `README.md`, `CLAUDE.md`, `src/ventaja/__init__.py`, `src/ventaja/cli.py`, `tests/test_cli.py`, `.github/workflows/ci.yml`, `docs/decisions/0000-template.md`
 
 **Interfaces:**
 - Produces: comando `ventaja` (typer app `app` en `cli.py`), `ventaja.__version__ == "0.1.0"`.
@@ -141,7 +141,7 @@ Expected: todo en verde.
 
 - [ ] **Step 6: Ficheros de proyecto**
 
-`LICENSE.md`: texto MIT con "Copyright (c) 2026 Óscar Sánchez Rueda". `.gitignore`: `.venv/`, `__pycache__/`, `.superpowers/`, `.mypy_cache/`, `.ruff_cache/`, `.pytest_cache/`, `dist/`, `*.egg-info`, `.env`. `README.md`: título, una frase, sección "Development" con `uv sync` y `uv run pytest`; marcado como *working README, the submission README is written in week 7*. `CLAUDE.md`: stack, comandos (`uv run pytest`, `uv run ruff check .`, `uv run mypy`), convención de commits, regla "cada capa se cierra con tests + ADR + comando de CLI", enlace al spec y al plan. `docs/decisions/0000-plantilla.md`: cabecera `# ADR-NNNN: título`, secciones Contexto, Decisión, Consecuencias, media página máximo.
+`LICENSE.md`: texto MIT con "Copyright (c) 2026 Óscar Sánchez Rueda". `.gitignore`: `.venv/`, `__pycache__/`, `.superpowers/`, `.mypy_cache/`, `.ruff_cache/`, `.pytest_cache/`, `dist/`, `*.egg-info`, `.env`. `README.md`: título, una frase, sección "Development" con `uv sync` y `uv run pytest`; marcado como *working README, the submission README is written in week 7*. `CLAUDE.md`: stack, comandos (`uv run pytest`, `uv run ruff check .`, `uv run mypy`), convención de commits, regla "cada capa se cierra con tests + ADR + comando de CLI", enlace al spec y al plan. `docs/decisions/0000-template.md`: cabecera `# ADR-NNNN: título`, secciones Contexto, Decisión, Consecuencias, media página máximo.
 
 - [ ] **Step 7: Workflow de CI**
 
@@ -463,7 +463,7 @@ def test_cli_sql_prints_rows(fixture_settings, monkeypatch):
 ### Task 8: Geometría de pista y orientación al ataque
 
 **Files:**
-- Create: `src/ventaja/geometry/__init__.py`, `src/ventaja/geometry/court.py`, `tests/test_court.py`, `docs/decisions/0001-orientacion-del-tracking.md`
+- Create: `src/ventaja/geometry/__init__.py`, `src/ventaja/geometry/court.py`, `tests/test_court.py`, `docs/decisions/0001-tracking-orientation.md`
 
 **Interfaces:**
 - Produces (todo en pies):
@@ -605,7 +605,7 @@ Expected: 10 filas `ok`, exit 0.
 
 **Files:**
 - Modify: `.github/workflows/ci.yml`, `README.md`, `CLAUDE.md`
-- Create: `docs/decisions/0002-raw-build-y-artefactos.md`
+- Create: `docs/decisions/0002-raw-build-and-artifacts.md`
 
 - [ ] **Step 1: Job `pipeline` en CI**
 

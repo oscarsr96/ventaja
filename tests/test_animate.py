@@ -127,12 +127,13 @@ def test_review_kit_writes_markdown_and_gifs(
     )
     assert out == tmp_path / "review.md"
     md = out.read_text()
-    assert md.count("Frame de decisión") == 3 and len(list(tmp_path.glob("*.gif"))) == 3
-    assert md.count("Opciones valoradas: ok / mal → ") == 3
-    assert md.count("Comentario: ") == 3
+    assert md.count("Decision frame: ok / wrong → ") == 3 and len(list(tmp_path.glob("*.gif"))) == 3
+    assert md.count("Valued options: ok / wrong → ") == 3
+    assert md.count("Comment: ") == 3
+    assert md.startswith("# Live review of layer 1")
     assert "seed 1" in md
     for rule in ("gather", "last_dribble", "touch_start"):
-        assert f"regla {rule}" in md
+        assert f"rule {rule}" in md
     sections = [line for line in md.splitlines() if line.startswith("## ")]
     assert [s.split(". ")[0] for s in sections] == ["## 1", "## 2", "## 3"]
     for s in sections:

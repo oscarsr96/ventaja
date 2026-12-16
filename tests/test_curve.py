@@ -419,42 +419,38 @@ def _make(verdict: str, advantage: float, lag: float | None, n_rows: int = 6) ->
     )
 
 
-def test_headline_es_en() -> None:
+def test_headline_en_default_and_es() -> None:
     late, during = _make("late", 0.6, 0.36), _make("during", 0.8, 0.0)
     none, short = _make("none", 0.0, None), _make("no_window", 0.0, None, n_rows=2)
-    assert headline(late) == "La ventaja duró 0,6 s y se esfumó 0,4 s antes de la decisión"
-    assert headline(during) == (
+    assert headline(late) == "The advantage lasted 0.6 s and vanished 0.4 s before the decision"
+    assert headline(during) == "A better option was open at the shot (+0.33 pts, open for 0.8 s)"
+    assert headline(none) == "Nothing beat the shot during the possession"
+    assert headline(short) == "Not enough curve (2 frames)"
+    assert headline(late, "es") == ("La ventaja duró 0,6 s y se esfumó 0,4 s antes de la decisión")
+    assert headline(during, "es") == (
         "Había una opción mejor en el instante del tiro (+0,33 pts, abierta 0,8 s)"
     )
-    assert headline(none) == "No hubo mejor opción que el tiro en la posesión"
-    assert headline(short) == "Sin curva suficiente (2 frames)"
-    assert headline(late, "en") == (
-        "The advantage lasted 0.6 s and vanished 0.4 s before the decision"
-    )
-    assert headline(during, "en") == (
-        "A better option was open at the shot (+0.33 pts, open for 0.8 s)"
-    )
-    assert headline(none, "en") == "Nothing beat the shot during the possession"
-    assert headline(short, "en") == "Not enough curve (2 frames)"
+    assert headline(none, "es") == "No hubo mejor opción que el tiro en la posesión"
+    assert headline(short, "es") == "Sin curva suficiente (2 frames)"
 
 
 def test_headline_names_the_window_handler_when_not_the_shooter() -> None:
     late = _make("late", 1.6, 2.2).model_copy(update={"window_handler_id": 77})
     # the shooter's own window, or no shooter given: the plain late headline
-    assert headline(late, shooter_id=77).startswith("La ventaja duró 1,6 s")
-    assert headline(late).startswith("La ventaja duró 1,6 s")
+    assert headline(late, shooter_id=77).startswith("The advantage lasted 1.6 s")
+    assert headline(late).startswith("The advantage lasted 1.6 s")
     assert headline(late, shooter_id=5) == (
-        "La ventaja la tuvo 77 y se esfumó 2,2 s antes de la decisión"
+        "77 had the advantage; it vanished 2.2 s before the decision"
     )
     assert headline(late, shooter_id=5, handler_name="Ana Uno") == (
-        "La ventaja la tuvo Ana Uno y se esfumó 2,2 s antes de la decisión"
-    )
-    assert headline(late, "en", shooter_id=5, handler_name="Ana Uno") == (
         "Ana Uno had the advantage; it vanished 2.2 s before the decision"
+    )
+    assert headline(late, "es", shooter_id=5, handler_name="Ana Uno") == (
+        "La ventaja la tuvo Ana Uno y se esfumó 2,2 s antes de la decisión"
     )
     # only late headlines are attributed
     during = _make("during", 0.8, 0.0).model_copy(update={"window_handler_id": 77})
-    assert headline(during, shooter_id=5).startswith("Había una opción mejor")
+    assert headline(during, shooter_id=5).startswith("A better option was open")
 
 
 # --- artifacts, loaders, SQL views and CLI -------------------------------------------------
@@ -594,7 +590,7 @@ def test_curves_cli_show(fixture_curves_built: Settings, monkeypatch: pytest.Mon
     )
     result = CliRunner().invoke(app, ["curves", "show", SHOT_ID])
     assert result.exit_code == 0, result.output
-    assert row["headline_es"] in result.output
+    assert row["headline_en"] in result.output
     assert f"verdict {row['verdict']}" in result.output
     assert "t_to_release" in result.output and "best_pass_value" in result.output
     n_rows = load_curves(114243, fixture_curves_built).filter(pl.col("shot_id") == SHOT_ID).height

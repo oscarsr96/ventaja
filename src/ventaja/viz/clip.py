@@ -197,7 +197,7 @@ def render_clip(
 
     The court panel is ``render_shot_gif``'s (same frames, colours and one-second hold at the
     decision frame); the curve panel is ``plot_curve``, drawn once, with a marker that follows
-    the clip's frame. The title is the Spanish headline (a late window of another handler
+    the clip's frame. The title is the English headline (a late window of another handler
     names him: ``handler_name``, else his id) plus the decision's ``shot_id · rule · clock ·
     cost`` line. Raises NoTrackingError if no frame is tracked.
     """
@@ -219,7 +219,7 @@ def render_clip(
         first, last = (frames[0].frame_idx - release) / FPS, (frames[-1].frame_idx - release) / FPS
         ax_curve.set_xlim(min(lo, first - 0.1), max(hi, last + 0.2))
     (marker,) = ax_curve.plot([], [], "o", color="crimson", ms=7, zorder=10)
-    title = headline(summary, "es", shooter_id=decision.shooter_id, handler_name=handler_name)
+    title = headline(summary, "en", shooter_id=decision.shooter_id, handler_name=handler_name)
     fig.suptitle(f"{title}\n{decision_title(decision)}", fontsize=9)
     fig.subplots_adjust(left=0.1, right=0.97, top=0.93, bottom=0.06, hspace=0.12)
 
@@ -255,7 +255,7 @@ def curve_figure(
     try:
         plot_curve(ax, curve, summary, decision_frame=decision_frame)
         if title is None:
-            title = headline(summary, "es", shooter_id=shooter_id, handler_name=handler_name)
+            title = headline(summary, "en", shooter_id=shooter_id, handler_name=handler_name)
         ax.set_title(title, fontsize=9)
         fig.tight_layout()
         out.parent.mkdir(parents=True, exist_ok=True)

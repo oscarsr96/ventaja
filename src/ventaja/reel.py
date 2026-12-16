@@ -2,7 +2,7 @@
 
 ``rank_tables`` is the pure part: it ranks the valued decisions of some games from their
 tables. ``rankings`` loads those tables; ``build_reel`` renders one possession clip per
-ranked shot and writes a Spanish ``index.md`` (``viz/reel_index.py``).
+ranked shot and writes an English ``index.md`` (``viz/reel_index.py``).
 """
 
 from pathlib import Path
@@ -66,7 +66,7 @@ _TAIL = [
     "verdict",
     "advantage_seconds",
     "release_lag_seconds",
-    "headline_es",
+    "headline_en",
     "confidence",
     "good_read",
     "held_to_decision",
@@ -79,7 +79,7 @@ _SUMMARY_COLUMNS = [
     "verdict",
     "advantage_seconds",
     "release_lag_seconds",
-    "headline_es",
+    "headline_en",
     "held_to_decision",
     "window_start",
     "window_handler_id",
@@ -134,7 +134,7 @@ def _name_of(df: pl.DataFrame, names: pl.DataFrame, id_col: str, out: str) -> pl
 
 
 def _named_headlines(df: pl.DataFrame) -> pl.Series:
-    """``headline_es`` with a late window of another handler named (``window_handler``).
+    """``headline_en`` with a late window of another handler named (``window_handler``).
 
     The stored headline names that handler by id (``build_curves`` has no names); every other
     headline is kept as stored.
@@ -142,15 +142,15 @@ def _named_headlines(df: pl.DataFrame) -> pl.Series:
     out: list[str | None] = []
     for row in df.iter_rows(named=True):
         if row["verdict"] != "late" or row["window_handler_id"] == row["shooter_id"]:
-            out.append(row["headline_es"])
+            out.append(row["headline_en"])
             continue
         summary = CurveSummary.model_validate({f: row[f] for f in CurveSummary.model_fields})
         out.append(
             headline(
-                summary, "es", shooter_id=row["shooter_id"], handler_name=row["window_handler"]
+                summary, "en", shooter_id=row["shooter_id"], handler_name=row["window_handler"]
             )
         )
-    return pl.Series("headline_es", out, dtype=pl.String)
+    return pl.Series("headline_en", out, dtype=pl.String)
 
 
 def rank_tables(
@@ -173,7 +173,7 @@ def rank_tables(
     shot_value`` (the summary's), then ``release_lag_seconds``; no viable pass is needed at
     the decision (the advantage has often closed by then). Each holds the top ``n`` (ties by
     ``shot_id``) with a 1-based ``rank``; names fall back to ids without metadata tables, and
-    ``headline_es`` names the handler of a late window that is not the
+    ``headline_en`` names the handler of a late window that is not the
     shooter's. Raises ValueError if ``n < 1``.
     """
     if n < 1:

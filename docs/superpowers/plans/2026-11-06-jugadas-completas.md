@@ -157,7 +157,7 @@ def test_play_without_table_hints_the_build(tmp_path: Path) -> None:
 ### Task 4: Close — ADR-0012, README, CLAUDE.md
 
 **Files:**
-- Create: `docs/decisions/0012-jugadas-completas.md`
+- Create: `docs/decisions/0012-full-possessions.md`
 - Modify: `README.md`, `CLAUDE.md`
 
 - [ ] **Step 1: ADR-0012** (Spanish; shape of 0009/0011): why package plays now (Óscar's ask; clips optional); 25 fps and full possession (his choice, sizes measured: 25 / 13 / 5 MB); `PLAY_SCHEMA`; window = curve start → release + 1 s; `frames build` writes both; the route; the player and the playback/drag rule; limits (no interpolation of gaps, no per-frame valuation, ≈ 25 MB in git, excluded shots have no play). Alternatives rejected: 12.5/5 fps; last-8-seconds window; GIF clips in the repo; streaming the tracking.

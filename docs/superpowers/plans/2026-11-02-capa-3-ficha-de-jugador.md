@@ -47,7 +47,7 @@ src/ventaja/
   data/duck.py               # vistas player_cards, team_cards
   reel.py                    # momentos perdidos: orden por valor perdido, filtro de reloj
 artifacts/players.parquet, artifacts/teams.parquet
-docs/decisions/0008-ficha-de-jugador.md
+docs/decisions/0008-player-card.md
 tests/test_cli_split.py test_profile_aggregate.py test_season.py test_phrase.py test_card.py test_reel.py (ampliado)
 ```
 
@@ -132,7 +132,7 @@ tests/test_cli_split.py test_profile_aggregate.py test_season.py test_phrase.py 
 ### Task 5: Ficha, artefactos, carga, vistas y CLI
 
 **Files:**
-- Create: `src/ventaja/profile/card.py`, `src/ventaja/cli/player.py`, `tests/test_card.py`, `artifacts/players.parquet`, `artifacts/teams.parquet`, `docs/decisions/0008-ficha-de-jugador.md`
+- Create: `src/ventaja/profile/card.py`, `src/ventaja/cli/player.py`, `tests/test_card.py`, `artifacts/players.parquet`, `artifacts/teams.parquet`, `docs/decisions/0008-player-card.md`
 - Modify: `src/ventaja/data/load.py`, `src/ventaja/data/duck.py`, `src/ventaja/config.py`, `src/ventaja/cli/__init__.py`, `tests/conftest.py`, `tests/test_realdata.py`
 
 **Interfaces:**
@@ -155,7 +155,7 @@ tests/test_cli_split.py test_profile_aggregate.py test_season.py test_phrase.py 
 ### Task 6: Deudas de la capa 2 en el reel
 
 **Files:**
-- Modify: `src/ventaja/reel.py`, `src/ventaja/viz/reel_index.py`, `src/ventaja/value/params.py`, `tests/test_reel.py`, `docs/decisions/0006-curva-de-ventaja-y-reel.md` (enmienda), `docs/reel/2026-11/index.md` (regenerado)
+- Modify: `src/ventaja/reel.py`, `src/ventaja/viz/reel_index.py`, `src/ventaja/value/params.py`, `tests/test_reel.py`, `docs/decisions/0006-advantage-curve-and-reel.md` (enmienda), `docs/reel/2026-11/index.md` (regenerado)
 
 **Interfaces:**
 - `params.py`: `LATE_MIN_CLOCK = 2.5` (s de posesión en el frame de decisión por debajo de los cuales un "momento perdido" no entra en el ranking, porque la ventana se cierra por el reloj y no por el tirador).

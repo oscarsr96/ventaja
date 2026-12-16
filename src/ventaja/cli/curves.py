@@ -101,7 +101,7 @@ def curves_show(
     except VentajaError as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(code=1) from exc
-    typer.echo(f"{shot_id}  {s['headline_es']}")
+    typer.echo(f"{shot_id}  {s['headline_en']}")
     typer.echo(
         f"verdict {s['verdict']}  rows {s['n_rows']}  span {s['span_start']}-{s['span_end']}  "
         f"shot value {fmt(s['shot_value'])}  skipped off court {s['skipped_off_court']}"
