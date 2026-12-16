@@ -36,7 +36,7 @@ function draw(c) {
   svg.style.display = 'block';
   if (c.window) {
     const a = sx(Math.max(t0, c.window[0])), b = sx(Math.min(t1, c.window[1]));
-    svg.appendChild(el('rect', { x: a, y: T, width: Math.max(0, b - a), height: H - T - B, style: 'fill:var(--band)', opacity: 0.3 }));
+    svg.appendChild(el('rect', { x: a, y: T, width: Math.max(0, b - a), height: H - T - B, style: 'fill:var(--band)' }));
   }
   svg.appendChild(el('line', { x1: L, y1: H - B, x2: W - R, y2: H - B, style: 'stroke:' + MUTED }));
   svg.appendChild(el('line', { x1: L, y1: T, x2: L, y2: H - B, style: 'stroke:' + MUTED }));
