@@ -1,0 +1,8 @@
+{
+  "name": "ventaja-video",
+  "private": true,
+  "type": "module",
+  "description": "3D opening shot of the Analytics Cup video (three.js + Playwright + ffmpeg)",
+  "license": "MIT",
+  "dependencies": { "three": "0.187.0", "playwright": "1.66.0" }
+}
