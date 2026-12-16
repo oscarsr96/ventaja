@@ -208,6 +208,8 @@ def test_static_files_are_wired_and_small(client: TestClient) -> None:
         "games.js",
         "ask.js",
         "about.js",
+        "crest.js",
+        "theme.js",
         "app.css",
     )
     for name in names:

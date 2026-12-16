@@ -2,6 +2,7 @@
 import { mountBoard, showShot, getState, setStatus, jersey, viridis, hasJersey, f, h } from '/static/board.js';
 import { api, navigate, fmt } from '/static/app.js';
 import { showCurve } from '/static/curve.js';
+import { crest } from '/static/crest.js';
 import { mountPlay, loadPlay, stop } from '/static/play.js';
 
 const $ = (id) => document.getElementById(id);
@@ -19,7 +20,9 @@ function renderHeader(p) {
   const shots = getState().shots, moves = getState().moves;
   const row = shots.find((x) => x.shot_id === p.shot_id);
   const team = (row && row.team) || (sh && sh.team_id !== null ? 'team ' + sh.team_id : '-');
-  hd.appendChild(field('Shooter', h('div', (sh ? playerLabel(sh) : String(p.shooter_id)) + ' · ' + team)));
+  const who = h('div', undefined, 'team');
+  who.append(row && row.team ? crest(row.team, true) : '', (sh ? playerLabel(sh) : String(p.shooter_id)) + ' · ' + team);
+  hd.appendChild(field('Shooter', who));
   hd.appendChild(field('Rule · period · clock', h('div', p.rule + ' · P' + p.period + ' · ' + clock(p))));
   const alt = p.best_alt_value === null || p.best_alt_value === undefined;
   hd.appendChild(field('Shot value → best alternative', h('div', f(p.shot_value, 3) + ' → ' + (alt ? 'no viable pass' : f(p.best_alt_value, 3)))));

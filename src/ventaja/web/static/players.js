@@ -1,5 +1,6 @@
 // Players view: filterable ranking with the league row pinned, then a player profile and that player's shots.
 import { api, navigate, fmt } from '/static/app.js';
+import { teamTag, crest as crestOf } from '/static/crest.js';
 
 const METRICS = [['mean_cost', 'Mean cost'], ['good_read_share', 'Good-read share'], ['late_held_share', 'Late-held share']];
 const BANDS = ['', '24-14', '14-6', '6-0'];
@@ -23,7 +24,11 @@ function table(heads, rows, onRow) {
   t.appendChild(hr);
   for (const r of rows) {
     const tr = h('tr', undefined, r.cls || '');
-    r.cells.forEach((c, i) => tr.appendChild(h('td', c, heads[i] === 'Player' || heads[i] === 'Team' || heads[i] === 'Type' || heads[i] === 'Band' ? 'l' : '')));
+    r.cells.forEach((c, i) => {
+      const td = h('td', c instanceof Node ? undefined : c, heads[i] === 'Player' || heads[i] === 'Team' || heads[i] === 'Type' || heads[i] === 'Band' ? 'l' : '');
+      if (c instanceof Node) td.appendChild(c);
+      tr.appendChild(td);
+    });
     if (onRow && r.id !== undefined) {
       tr.style.cursor = 'pointer'; tr.tabIndex = 0;
       tr.addEventListener('click', () => onRow(r.id));
@@ -45,7 +50,7 @@ function renderRanking(r) {
   const c = card('Ranking by ' + (METRICS.find((m) => m[0] === r.by) || [0, r.by])[1] + (r.clock ? ' · clock ' + r.clock : ''));
   const heads = ['#', 'Player', 'Team', 'Shots', 'Readable', 'Mean cost', 'Good reads', 'Late held'];
   if (r.clock) heads.push('Band n', 'Band cost');
-  const rows = r.players.map((p) => ({ id: p.player.player_id, cells: [p.rank, p.player.name || '-', (p.player.team && p.player.team.name) || '-', ...metricCells(p.metrics, r.clock)] }));
+  const rows = r.players.map((p) => ({ id: p.player.player_id, cells: [p.rank, p.player.name || '-', teamTag(p.player.team && p.player.team.name), ...metricCells(p.metrics, r.clock)] }));
   rows.push({ cls: 'shooter', cells: ['', 'League', '', ...metricCells(r.league, r.clock)] });
   if (!r.players.length) c.appendChild(h('p', 'No players match these filters.', 'hint'));
   c.appendChild(table(heads, rows, (id) => navigate({ player: String(id) })));
@@ -75,7 +80,9 @@ async function renderProfile(id, mine) {
   if (mine !== token) return;
   const c = card('Player profile');
   const team = p.player.team && p.player.team.name ? p.player.team.name : '-';
-  c.appendChild(h('div', (p.player.name || 'player ' + p.player.player_id) + ' · ' + team, 'v'));
+  const who = h('div', undefined, 'v team');
+  who.append(team !== '-' ? crestOf(team) : '', (p.player.name || 'player ' + p.player.player_id) + ' · ' + team);
+  c.appendChild(who);
   c.appendChild(h('p', 'Games: ' + (p.games.length ? p.games.join(', ') : '-') + ' · shots ' + p.n_shots + ' · readable ' + p.n_readable, 'hint'));
   const tot = [['Mean shot value', fmt.num(p.mean_shot_value, 3)], ['Mean best alternative', fmt.num(p.mean_best_alt_value, 3)], ['Mean cost', fmt.num(p.mean_cost, 3)],
     ['Good reads', fmt.pct(p.good_read_share)], ['Late held', fmt.pct(p.late_held_share)], ['Mean lag held (s)', fmt.num(p.mean_lag_held, 2)],

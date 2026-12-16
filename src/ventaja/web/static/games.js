@@ -1,5 +1,6 @@
 // Games view: the tracked games, and the valued shots of the chosen game sorted by cost.
 import { api, navigate, fmt } from '/static/app.js';
+import { teamTag } from '/static/crest.js';
 
 let gamesBox = null, shotsBox = null, games = null, loading = null, token = 0;
 
@@ -15,7 +16,11 @@ function table(heads, rows, onRow, leftCols) {
   t.appendChild(hr);
   for (const r of rows) {
     const tr = h('tr', undefined, r.cls || '');
-    r.cells.forEach((c, i) => tr.appendChild(h('td', String(c), leftCols.includes(i) ? 'l' : '')));
+    r.cells.forEach((c, i) => {
+      const td = h('td', c instanceof Node ? undefined : String(c), leftCols.includes(i) ? 'l' : '');
+      if (c instanceof Node) td.appendChild(c);
+      tr.appendChild(td);
+    });
     tr.style.cursor = 'pointer'; tr.tabIndex = 0;
     tr.addEventListener('click', () => onRow(r.id));
     tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') onRow(r.id); });
@@ -29,7 +34,7 @@ function renderGames(selected) {
   const c = h('div', undefined, 'card'); c.appendChild(h('h1', 'Games'));
   const rows = games.map((g) => ({
     id: g.game_id, cls: String(g.game_id) === String(selected) ? 'shooter' : '',
-    cells: [g.date || '-', g.home.name || '-', (g.home.score ?? '-') + ' - ' + (g.away.score ?? '-'), g.away.name || '-', g.valued_shots],
+    cells: [g.date || '-', teamTag(g.home.name), (g.home.score ?? '-') + ' - ' + (g.away.score ?? '-'), teamTag(g.away.name), g.valued_shots],
   }));
   c.appendChild(table(['Date', 'Home', 'Score', 'Away', 'Valued shots'], rows, (id) => navigate({ game: String(id) }), [0, 1, 3]));
   gamesBox.appendChild(c);
@@ -46,7 +51,7 @@ async function renderShots(gameId, mine) {
   if (!shots.length) c.appendChild(h('p', 'No valued shots in this game.', 'hint'));
   const rows = shots.map((s) => ({
     id: s.shot_id,
-    cells: [s.shooter || s.shooter_id, s.team || '-', (s.period === null || s.period === undefined ? '-' : 'P' + s.period), s.shot_clock === null || s.shot_clock === undefined ? '-' : fmt.num(s.shot_clock, 1),
+    cells: [s.shooter || s.shooter_id, teamTag(s.team), (s.period === null || s.period === undefined ? '-' : 'P' + s.period), s.shot_clock === null || s.shot_clock === undefined ? '-' : fmt.num(s.shot_clock, 1),
       fmt.num(s.cost, 3), s.good_read === null || s.good_read === undefined ? '-' : (s.good_read ? 'yes' : 'no'), s.headline_en || ''],
   }));
   c.appendChild(table(['Shooter', 'Team', 'Period', 'Clock', 'Cost', 'Good read', 'Headline'], rows, (id) => navigate({ shot: id }), [0, 1, 6]));
