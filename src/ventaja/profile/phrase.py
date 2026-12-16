@@ -200,7 +200,7 @@ def _season(
     return out
 
 
-def profile_phrase(row: Mapping[str, Any], league: Mapping[str, Any], *, lang: Lang = "es") -> str:
+def profile_phrase(row: Mapping[str, Any], league: Mapping[str, Any], *, lang: Lang = "en") -> str:
     """One or two descriptive sentences about a player, from the card's flat row.
 
     The first sentence joins, with "; ", the fragments of the reading (rule 2), the ignored

@@ -184,7 +184,7 @@ def test_rankings_exclude_low_confidence() -> None:
     row = worst.row(0, named=True)
     assert row["shooter"] == "Ana Uno" and row["best_alt_player"] == "Bea Dos"
     assert row["team"] == "Locales" and row["game_label"] == "Locales–Visitantes"
-    assert row["period"] == 1 and row["headline_es"] == "titular shot-1-1-0"
+    assert row["period"] == 1 and row["headline_en"] == "headline shot-1-1-0"
     assert late.row(0, named=True)["window_handler"] == "Ana Uno"
     assert late["window_peak_value"].to_list() == pytest.approx([1.4, 1.4, 1.4])
     top1 = rank_tables(decisions, summaries, PLAYERS, GAMES, n=1)
@@ -208,15 +208,15 @@ def test_rank_tables_name_the_handler_of_a_late_window() -> None:
     worst, _, late, _ = rank_tables(decisions, summaries, PLAYERS, GAMES, n=10)
     row = worst.filter(pl.col("shot_id") == "shot-1-1-0").row(0, named=True)
     assert row["window_handler"] == "Bea Dos"
-    assert row["headline_es"] == "La ventaja la tuvo Bea Dos y se esfumó 0,6 s antes de la decisión"
+    assert row["headline_en"] == "Bea Dos had the advantage; it vanished 0.6 s before the decision"
     assert "shot-1-1-0" not in late["shot_id"].to_list()  # not held: no lost moment
     # the shooter's own windows keep the stored headline
-    assert worst.filter(pl.col("shot_id") == "shot-1-4-6")["headline_es"][0] == (
-        "titular shot-1-4-6"
+    assert worst.filter(pl.col("shot_id") == "shot-1-4-6")["headline_en"][0] == (
+        "headline shot-1-4-6"
     )
     unnamed, _, _, _ = rank_tables(decisions, summaries, None, None, n=10)
-    assert unnamed.filter(pl.col("shot_id") == "shot-1-1-0")["headline_es"][0] == (
-        "La ventaja la tuvo 11 y se esfumó 0,6 s antes de la decisión"
+    assert unnamed.filter(pl.col("shot_id") == "shot-1-1-0")["headline_en"][0] == (
+        "11 had the advantage; it vanished 0.6 s before the decision"
     )
 
 
@@ -283,12 +283,12 @@ def test_reel_survives_failing_clips(tmp_path: Path, monkeypatch: pytest.MonkeyP
     settings = Settings(data_dir=tmp_path, build_dir=tmp_path / "build")
     index = build_reel(settings, [1], n=10, out_dir=tmp_path / "reel", fps=6)
     text = index.read_text()
-    assert text.count("(clip no disponible: no curve for this shot)") == 2  # worst and late
+    assert text.count("(clip not available: no curve for this shot)") == 2  # worst and late
     assert "shot-1-1-0.gif" not in text
-    assert "## Momentos perdidos" in text and "![shot-1-4-6]" in text
-    assert "| Retraso | Mejor pase en la ventana | Titular |" in text
-    assert "| 1,4 s (ventaja 1,0 s) | Ana Uno 1,40 | titular shot-1-4-6 |" in text
-    assert "2 clips no disponibles" in text
+    assert "## Lost moments" in text and "![shot-1-4-6]" in text
+    assert "| Lag | Best pass in the window | Headline |" in text
+    assert "| 1.4 s (advantage 1.0 s) | Ana Uno 1.40 | headline shot-1-4-6 |" in text
+    assert "2 clips not available" in text
     assert skipped_clips(index) == 2
 
 
@@ -315,7 +315,7 @@ def test_rankings_filters_and_orders(fixture_curves_built: Settings) -> None:
     assert late["release_lag_seconds"].is_sorted(descending=True)
     assert n_low >= 0
     for table in (worst, best, late):
-        assert "headline_es" in table.columns and (table["rule"] != "excluded").all()
+        assert "headline_en" in table.columns and (table["rule"] != "excluded").all()
 
 
 def test_build_reel_writes_index_and_gifs(fixture_curves_built: Settings, tmp_path: Path) -> None:
@@ -327,7 +327,7 @@ def test_build_reel_writes_index_and_gifs(fixture_curves_built: Settings, tmp_pa
     assert len(gifs) == worst.height + best.height + late.height
     assert sum("-worst-" in g for g in gifs) == worst.height
     text = index.read_text()
-    for heading in ("## Peores decisiones", "## Mejores lecturas", "## Momentos perdidos"):
+    for heading in ("## Worst decisions", "## Best reads", "## Lost moments"):
         assert heading in text
     for g in gifs:
         assert f"]({g})" in text
@@ -340,7 +340,7 @@ def test_reel_cli(
     monkeypatch.setenv("VENTAJA_BUILD_DIR", str(fixture_curves_built.build_dir))
     result = CliRunner().invoke(app, ["reel", "rankings", "--game", str(GAME_ID), "--n", "3"])
     assert result.exit_code == 0, result.output
-    assert "Peores decisiones" in result.output and "Momentos perdidos" in result.output
+    assert "Worst decisions" in result.output and "Lost moments" in result.output
     none = CliRunner().invoke(app, ["reel", "rankings"])
     assert none.exit_code == 2
     for cmd in (["rankings"], ["build", "--out", str(tmp_path / "r")]):

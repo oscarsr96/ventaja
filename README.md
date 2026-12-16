@@ -17,13 +17,13 @@ uv run pytest             # test suite
 
 ## Method
 
-**Decision frame.** For each shot, the moment the shooter commits: 0.4 s before release for jump shots; the last dribble or the start of the touch for finishes, capped at 2.4 s ([ADR-0003](docs/decisions/0003-frame-de-decision.md)).
+**Decision frame.** For each shot, the moment the shooter commits: 0.4 s before release for jump shots; the last dribble or the start of the touch for finishes, capped at 2.4 s ([ADR-0003](docs/decisions/0003-decision-frame.md)).
 
-**Value.** A logistic model, trained only on the tracked games, gives the make probability of the shot and of every teammate as a receiver (distance, angle, nearest defenders, shot clock, player priors). An option's value is points × probability, discounted by the pass's viability: lane, distance, shot clock ([ADR-0004](docs/decisions/0004-modelo-de-valor-y-viabilidad.md), [ADR-0005](docs/decisions/0005-carril-de-pase-tras-la-sesion.md)). Leave-one-game-out validation: logloss 0.642, AUC 0.654, Pearson 0.58 against SkillCorner's `shotQuality`.
+**Value.** A logistic model, trained only on the tracked games, gives the make probability of the shot and of every teammate as a receiver (distance, angle, nearest defenders, shot clock, player priors). An option's value is points × probability, discounted by the pass's viability: lane, distance, shot clock ([ADR-0004](docs/decisions/0004-value-model-and-viability.md), [ADR-0005](docs/decisions/0005-passing-lane-after-review.md)). Leave-one-game-out validation: logloss 0.642, AUC 0.654, Pearson 0.58 against SkillCorner's `shotQuality`.
 
 **Cost.** `max(0, best alternative − shot)`, in expected points. A good read is a shot that was the best option.
 
-**Advantage curve.** The valuation is replayed every 0.2 s along the possession. An advantage exists while the best pass beats the shot finally taken by at least 0.10 points; the verdict says whether the last window had closed before the decision (`late`), was still open (`during`) or never existed (`none`) ([ADR-0006](docs/decisions/0006-curva-de-ventaja-y-reel.md)).
+**Advantage curve.** The valuation is replayed every 0.2 s along the possession. An advantage exists while the best pass beats the shot finally taken by at least 0.10 points; the verdict says whether the last window had closed before the decision (`late`), was still open (`during`) or never existed (`none`) ([ADR-0006](docs/decisions/0006-advantage-curve-and-reel.md)).
 
 ![Advantage curve of a lost moment](docs/figures/curve-shot-179612-1-7.png)
 
@@ -37,11 +37,11 @@ Across the 10 tracked games, 1,351 of 1,459 shots are valued. In 48 no pass is v
 
 - **Timing matters as much as the choice.** In 36% of shots the advantage had already closed at the decision; in 208 of 217 such windows owned by the shooter, he held the ball while it closed.
 - **Decisions get worse as the clock runs down**, from 0.164 points (24-14 s) to 0.205 (14-6 s) and 0.234 (6-0 s). I expected the opposite.
-- **Player cards set this beside each player's season profile** from SkillCorner's aggregates. DeWayne Russell (Breogán) loses 0.50 points per shot in the last 6 seconds over 7 shots, against 0.37 over his 30 ([ADR-0008](docs/decisions/0008-ficha-de-jugador.md)).
+- **Player cards set this beside each player's season profile** from SkillCorner's aggregates. DeWayne Russell (Breogán) loses 0.50 points per shot in the last 6 seconds over 7 shots, against 0.37 over his 30 ([ADR-0008](docs/decisions/0008-player-card.md)).
 
 ## The tool
 
-`uv run ventaja app` opens one local page. The Shot view plays the whole possession at 25 fps with a cursor on the advantage curve. At the decision frame, any player can be dragged: every option is revalued at once, so the question becomes *where should he have been?* Players, Games, Ask and About complete it ([ADR-0011](docs/decisions/0011-app-unificada.md), [ADR-0012](docs/decisions/0012-jugadas-completas.md)).
+`uv run ventaja app` opens one local page. The Shot view plays the whole possession at 25 fps with a cursor on the advantage curve. At the decision frame, any player can be dragged: every option is revalued at once, so the question becomes *where should he have been?* Players, Games, Ask and About complete it ([ADR-0011](docs/decisions/0011-unified-app.md), [ADR-0012](docs/decisions/0012-full-possessions.md)).
 
 ![Whiteboard with the shooter dragged into the restricted area](docs/figures/board-shot-114243-3-108.jpg)
 
@@ -58,7 +58,7 @@ The same is available on the command line (`ventaja decisions show`, `curves sho
 
 ## Rebuild from the raw data
 
-Raw SkillCorner data goes to `VENTAJA_DATA_DIR` (default `~/.cache/ventaja/raw`; a clone of [SkillCorner/opendata-basketball](https://github.com/SkillCorner/opendata-basketball) works) and the parquet build to `VENTAJA_BUILD_DIR` ([ADR-0002](docs/decisions/0002-raw-build-y-artefactos.md)). Then regenerate, in order:
+Raw SkillCorner data goes to `VENTAJA_DATA_DIR` (default `~/.cache/ventaja/raw`; a clone of [SkillCorner/opendata-basketball](https://github.com/SkillCorner/opendata-basketball) works) and the parquet build to `VENTAJA_BUILD_DIR` ([ADR-0002](docs/decisions/0002-raw-build-and-artifacts.md)). Then regenerate, in order:
 
 ```bash
 uv run ventaja data pull --all && uv run ventaja data build --all   # ~380 MB

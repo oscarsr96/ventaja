@@ -35,17 +35,17 @@ def player_build(
     players_path, teams_path, games_path = run_or_exit(lambda: build_players(settings, out_dir=out))
     players = pl.read_parquet(players_path)
     league = card_of(LEAGUE_ID, players)
-    typer.echo(f"{players.height - 1} jugadores -> {players_path}")
-    typer.echo(f"{pl.read_parquet(teams_path).height} equipos -> {teams_path}")
-    typer.echo(f"{pl.read_parquet(games_path).height} partidos -> {games_path}")
-    typer.echo(f"coste medio de la liga {fmt(league.mean_cost)} ({league.n_readable} legibles)")
+    typer.echo(f"{players.height - 1} players -> {players_path}")
+    typer.echo(f"{pl.read_parquet(teams_path).height} teams -> {teams_path}")
+    typer.echo(f"{pl.read_parquet(games_path).height} games -> {games_path}")
+    typer.echo(f"league mean cost {fmt(league.mean_cost)} ({league.n_readable} readable)")
 
 
 def _candidates(matches: list[tuple[int, str, str]], query: str) -> None:
     if not matches:
-        typer.echo(f"ningún jugador coincide con {query!r}", err=True)
+        typer.echo(f"no player matches {query!r}", err=True)
     else:
-        typer.echo(f"{len(matches)} jugadores coinciden con {query!r}:", err=True)
+        typer.echo(f"{len(matches)} players match {query!r}:", err=True)
         for pid, name, team in matches:
             typer.echo(f"  {pid:>6}  {name:<32} {team}", err=True)
     raise typer.Exit(code=1)
@@ -63,11 +63,11 @@ def _single(matches: list[tuple[int, str, str]], query: str) -> int:
 @app.command("show")
 def player_show(
     query: Annotated[str, typer.Argument(help="Player id or part of the name.")],
-    lang: Annotated[str, typer.Option("--lang", help="Language of the phrase: es or en.")] = "es",
+    lang: Annotated[str, typer.Option("--lang", help="Language of the card: en or es.")] = "en",
 ) -> None:
     """Print a player's card; an ambiguous or empty search lists the candidates (exit 1)."""
     if lang not in ("es", "en"):
-        typer.echo("error: --lang must be es or en", err=True)
+        typer.echo("error: --lang must be en or es", err=True)
         raise typer.Exit(code=2)
     settings = settings_or_exit()
     players = run_or_exit(lambda: load_players_cards(settings))
@@ -79,14 +79,14 @@ def player_show(
 def _rank_line(i: int, r: dict[str, Any]) -> str:
     return (
         f"{i:>3} {r['name'][:26]:<26} {(r['team'] or '-')[:24]:<24} {r['n_shots']:>4} "
-        f"{r['n_readable']:>5} {fmt(r['mean_cost']):>9} {fmt(r['good_read_share']):>9} "
+        f"{r['n_readable']:>8} {fmt(r['mean_cost']):>9} {fmt(r['good_read_share']):>9} "
         f"{fmt(r['late_held_share']):>9}"
     )
 
 
 _RANK_HEADER = (
-    f"{'#':>3} {'jugador':<26} {'equipo':<24} {'n':>4} {'legib':>5} {'coste':>9} "
-    f"{'lectura':>9} {'tarde':>9}"
+    f"{'#':>3} {'player':<26} {'team':<24} {'n':>4} {'readable':>8} {'cost':>9} "
+    f"{'good read':>9} {'late':>9}"
 )
 
 
@@ -113,15 +113,15 @@ def player_rank(
     players = run_or_exit(lambda: load_players_cards(settings))
     ranked = players.filter((pl.col("player_id") != LEAGUE_ID) & (pl.col("n_shots") >= min_shots))
     if ranked.height == 0:
-        typer.echo(f"ningún jugador tiene {min_shots} tiros o más")
+        typer.echo(f"no player has {min_shots} shots or more")
         return
     ranked = ranked.sort(
         [by, "n_shots", "player_id"], descending=[True, True, False], nulls_last=True
     ).head(n)
     league = card_of(LEAGUE_ID, players)
     typer.echo(
-        f"por {by}, mínimo {min_shots} tiros; liga: coste {fmt(league.mean_cost)}, "
-        f"lectura {fmt(league.good_read_share)}, tarde {fmt(league.late_held_share)}"
+        f"by {by}, minimum {min_shots} shots; league: cost {fmt(league.mean_cost)}, "
+        f"good read {fmt(league.good_read_share)}, late {fmt(league.late_held_share)}"
     )
     typer.echo(_RANK_HEADER)
     for i, r in enumerate(ranked.iter_rows(named=True), start=1):
@@ -142,7 +142,7 @@ def player_team(
         names = teams["team"].fill_null("").to_list()
         hits = teams.filter(pl.Series([fold_name(q) in fold_name(name) for name in names]))
     if hits.height != 1:
-        typer.echo(f"{hits.height} equipos coinciden con {query!r}:", err=True)
+        typer.echo(f"{hits.height} teams match {query!r}:", err=True)
         for tid, name in hits.select("team_id", "team").rows():
             typer.echo(f"  {tid:>6}  {name}", err=True)
         raise typer.Exit(code=1)
@@ -151,7 +151,7 @@ def player_team(
     roster = players.filter(pl.col("team_id") == team.team_id).sort(
         ["n_shots", "player_id"], descending=[True, False]
     )
-    typer.echo("\nJugadores")
+    typer.echo("\nPlayers")
     typer.echo(_RANK_HEADER)
     for i, r in enumerate(roster.iter_rows(named=True), start=1):
         typer.echo(_rank_line(i, r))

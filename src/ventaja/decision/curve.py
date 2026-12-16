@@ -288,12 +288,12 @@ _HEADLINES = {
 
 def headline(
     summary: CurveSummary,
-    lang: Literal["es", "en"] = "es",
+    lang: Literal["es", "en"] = "en",
     *,
     shooter_id: int | None = None,
     handler_name: str | None = None,
 ) -> str:
-    """One-sentence reading of a curve summary, in Spanish or English.
+    """One-sentence reading of a curve summary, in English (default) or Spanish.
 
     A ``late`` window whose handler is not ``shooter_id`` (when given) is attributed to that
     handler: ``handler_name`` if given, else his player id. The lag is measured to the

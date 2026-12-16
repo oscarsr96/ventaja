@@ -57,8 +57,8 @@ src/ventaja/
   cli.py                   # + model train|report ; decisions build|show ; review sample ; validate decisions
 models/value_model.json    # artefacto versionado: coeficientes, escala, features, métricas LOGO
 artifacts/decisions/{game_id}.parquet   # artefacto versionado: tabla de decisiones de los 10 partidos
-docs/decisions/0003-frame-de-decision.md
-docs/decisions/0004-modelo-de-valor-y-viabilidad.md
+docs/decisions/0003-decision-frame.md
+docs/decisions/0004-value-model-and-viability.md
 docs/figures/calibration.png
 docs/review/README.md      # guion de la sesión en vivo
 tests/test_build_meta.py test_velocity.py test_frame.py test_zones.py test_priors.py
@@ -162,7 +162,7 @@ def test_velocity_none_when_no_neighbours(built_fixture):
 ### Task 3: Frame de decisión
 
 **Files:**
-- Create: `src/ventaja/value/__init__.py`, `src/ventaja/value/params.py`, `src/ventaja/model/decision.py`, `src/ventaja/decision/frame.py`, `tests/test_frame.py`, `docs/decisions/0003-frame-de-decision.md`
+- Create: `src/ventaja/value/__init__.py`, `src/ventaja/value/params.py`, `src/ventaja/model/decision.py`, `src/ventaja/decision/frame.py`, `tests/test_frame.py`, `docs/decisions/0003-decision-frame.md`
 - Modify: `src/ventaja/decision/align.py` (`snapshot_for_shot(shot_id, *, decision: bool = False)`), `src/ventaja/cli.py` (`ventaja snapshot --decision`)
 
 **Interfaces:**
@@ -347,7 +347,7 @@ def test_calibration_table_bins(): ...  # 10 bins, suma de n == total
 ### Task 7: Viabilidad, coste de decisión y tabla `decisions`
 
 **Files:**
-- Create: `src/ventaja/decision/cost.py`, `tests/test_cost.py`, `artifacts/decisions/{10 ficheros}.parquet`, `docs/decisions/0004-modelo-de-valor-y-viabilidad.md`
+- Create: `src/ventaja/decision/cost.py`, `tests/test_cost.py`, `artifacts/decisions/{10 ficheros}.parquet`, `docs/decisions/0004-value-model-and-viability.md`
 - Modify: `src/ventaja/value/params.py`, `src/ventaja/model/decision.py`, `src/ventaja/cli.py` (`decisions build|show`), `src/ventaja/data/duck.py` (vista `decisions` ya prevista en T1)
 
 **Interfaces:**

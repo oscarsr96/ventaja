@@ -22,7 +22,7 @@ from ventaja.viz.text import format_option_table
 __all__ = ["RULES", "allocate", "jersey_labels", "player_name", "players_table", "review_kit"]
 
 RULES = ("gather", "last_dribble", "touch_start")
-REVIEW_LINES = ("Frame de decisión: ok / mal → ", "Opciones valoradas: ok / mal → ", "Comentario: ")
+REVIEW_LINES = ("Decision frame: ok / wrong → ", "Valued options: ok / wrong → ", "Comment: ")
 
 
 @dataclass(frozen=True)
@@ -139,8 +139,8 @@ def player_name(players: pl.DataFrame | None, game_id: int, player_id: int | Non
 
 def _read(good_read: bool | None) -> str:
     if good_read is None:
-        return "— (ningún pase viable)"
-    return "sí" if good_read else "no"
+        return "— (no viable pass)"
+    return "yes" if good_read else "no"
 
 
 def _section(i: int, d: Decision, names: dict[int, str] | None) -> str:
@@ -152,8 +152,8 @@ def _section(i: int, d: Decision, names: dict[int, str] | None) -> str:
         [
             f"## {i}. {d.shot_id}",
             "",
-            f"regla {d.rule} · frame de decisión {d.decision_frame} · lanzamiento "
-            f"{d.release_frame} · reloj {clock} · coste {d.cost:.3f} · "
+            f"rule {d.rule} · decision frame {d.decision_frame} · release "
+            f"{d.release_frame} · shot clock {clock} · cost {d.cost:.3f} · "
             f"good_read {_read(d.good_read)} · confidence {d.confidence:.1f}",
             "",
             f"![{d.shot_id}]({d.shot_id}.gif)",
@@ -216,19 +216,19 @@ def review_kit(
     population = ", ".join(f"{r} {counts.get(r, 0)}" for r in RULES)
     header = "\n".join(
         [
-            "# Revisión en vivo de la capa 1 — muestra de posesiones",
+            "# Live review of layer 1 — sample of possessions",
             "",
-            f"- Fecha: {date.today().isoformat()}",
-            f"- Partidos: {', '.join(str(g) for g in game_ids)}",
-            f"- Muestra: n {len(sample)} (pedidos {n}), seed {seed}; por regla: {split}",
-            f"- Tiros válidos de partida por regla: {population}",
-            f"- Modelo: entrenado el {model.trained_at or '—'} con {model.trained_on}",
+            f"- Date: {date.today().isoformat()}",
+            f"- Games: {', '.join(str(g) for g in game_ids)}",
+            f"- Sample: n {len(sample)} ({n} requested), seed {seed}; by rule: {split}",
+            f"- Valid shots to draw from, by rule: {population}",
+            f"- Model: trained on {model.trained_at or '—'} with {model.trained_on}",
             "",
-            "Leyenda: atacantes coloreados por el valor ajustado de su opción (viridis, "
-            "0,6-1,5 pts), defensores en gris, balón naranja, tirador con borde negro. En el "
-            "frame de decisión la animación se congela 1 s: círculos huecos en la posición "
-            "proyectada de cada receptor y flecha roja a la mejor alternativa. En la tabla, "
-            "`*` es el tirador y `>` la mejor alternativa.",
+            "Legend: attackers colored by the adjusted value of their option (viridis, "
+            "0.6-1.5 pts), defenders in gray, ball in orange, shooter with a black edge. At the "
+            "decision frame the animation freezes for 1 s: hollow circles at the projected "
+            "position of each receiver and a red arrow to the best alternative. In the table, "
+            "`*` is the shooter and `>` the best alternative.",
             "",
         ]
     )

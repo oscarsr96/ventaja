@@ -163,7 +163,7 @@ def test_featured_and_about(client: TestClient, service: AskService) -> None:
     a = client.get("/api/about").json()
     assert a["games"] == 10 and a["valued_shots"] == 1351 and a["model_trained_at"] and a["version"]
 
-@pytest.mark.parametrize("name, status", [("0009-pizarra.md", 200), ("0099-nope.md", 404), ("../README.md", 404), ("0009-pizarra.txt", 404)])
+@pytest.mark.parametrize("name, status", [("0009-whiteboard.md", 200), ("0099-nope.md", 404), ("../README.md", 404), ("0009-whiteboard.txt", 404)])
 def test_docs_route_is_confined(client: TestClient, name: str, status: int) -> None:
     assert client.get(f"/docs/decisions/{name}").status_code == status
 
@@ -281,7 +281,7 @@ def test_curve_rows_are_sorted_and_cover_release(client: TestClient) -> None:
 ### Task 6: Close — ADR-0011, README, CLAUDE.md
 
 **Files:**
-- Create: `docs/decisions/0011-app-unificada.md`
+- Create: `docs/decisions/0011-unified-app.md`
 - Modify: `README.md`, `CLAUDE.md`
 
 - [ ] **Step 1: ADR-0011** (Spanish; shape of ADR-0009/0010): why one app; FastAPI + ES modules without build; "page, CLI and MCP answer alike" and how (`AskService` shared, schemas from the `MCPServer`); the default shot by the reel's rule; `featured()` not being an MCP tool; the whiteboard extracted untouched; clips shown only if built; ADRs/GIFs served from the repo root (installed-package limit); error codes; the per-file 600-line rule; `board` alias. Alternatives rejected: separate pages per surface; a static published showcase; a JS framework; an LLM in the page.

@@ -403,12 +403,12 @@ def test_featured_and_about(pkg_client: TestClient) -> None:
 @pytest.mark.parametrize(
     ("name", "status"),
     [
-        ("0009-pizarra.md", 200),
+        ("0009-whiteboard.md", 200),
         ("0099-nope.md", 404),
         ("../README.md", 404),
         ("README.md", 404),
         ("0009-Pizarra.md", 404),
-        ("0009-pizarra.txt", 404),
+        ("0009-whiteboard.txt", 404),
     ],
 )
 def test_docs_route_is_confined(pkg_client: TestClient, name: str, status: int) -> None:

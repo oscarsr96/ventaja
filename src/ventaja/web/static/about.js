@@ -2,17 +2,17 @@
 import { api } from '/static/app.js';
 
 const ADRS = [
-  ['0001', 'Tracking orientation', '0001-orientacion-del-tracking.md'],
-  ['0002', 'Raw, build and artifacts', '0002-raw-build-y-artefactos.md'],
-  ['0003', 'Decision frame', '0003-frame-de-decision.md'],
-  ['0004', 'Value model and viability', '0004-modelo-de-valor-y-viabilidad.md'],
-  ['0005', 'Pass lane after the session', '0005-carril-de-pase-tras-la-sesion.md'],
-  ['0006', 'Advantage curve and reel', '0006-curva-de-ventaja-y-reel.md'],
-  ['0007', 'Shot clock off', '0007-reloj-de-posesion-apagado.md'],
-  ['0008', 'Player card', '0008-ficha-de-jugador.md'],
-  ['0009', 'Whiteboard', '0009-pizarra.md'],
+  ['0001', 'Tracking orientation', '0001-tracking-orientation.md'],
+  ['0002', 'Raw, build and artifacts', '0002-raw-build-and-artifacts.md'],
+  ['0003', 'Decision frame', '0003-decision-frame.md'],
+  ['0004', 'Value model and viability', '0004-value-model-and-viability.md'],
+  ['0005', 'Pass lane after the session', '0005-passing-lane-after-review.md'],
+  ['0006', 'Advantage curve and reel', '0006-advantage-curve-and-reel.md'],
+  ['0007', 'Shot clock off', '0007-shot-clock-off.md'],
+  ['0008', 'Player card', '0008-player-card.md'],
+  ['0009', 'Whiteboard', '0009-whiteboard.md'],
   ['0010', 'MCP', '0010-mcp.md'],
-  ['0011', 'Unified app', '0011-app-unificada.md'],
+  ['0011', 'Unified app', '0011-unified-app.md'],
 ];
 const DESCRIPTION = [
   'ventaja is a decision-analytics library for basketball tracking data, built for the SkillCorner x PySport Analytics Cup.',

@@ -46,7 +46,7 @@ src/ventaja/
   cli/board.py               # ventaja board [--host 127.0.0.1] [--port 8765] [--game ...] [--no-open]
   value/params.py            # + BOARD_PORT, BOARD_MAX_MOVES, BOARD_MOVED_VELOCITY
 artifacts/frames/{10}.parquet
-docs/decisions/0009-pizarra.md
+docs/decisions/0009-whiteboard.md
 tests/test_frames.py test_board_engine.py test_board_app.py
 ```
 
@@ -134,7 +134,7 @@ tests/test_frames.py test_board_engine.py test_board_app.py
 ### Task 5: Cierre de la capa
 
 **Files:**
-- Create: `docs/decisions/0009-pizarra.md`
+- Create: `docs/decisions/0009-whiteboard.md`
 - Modify: `README.md`, `CLAUDE.md`, `.github/workflows/ci.yml`
 
 - [ ] **Step 1: ADR-0009** (Spanish): por qué un artefacto de frames (los artefactos de opciones no guardan defensores ni velocidades); qué guarda y cuánto pesa; el motor reutiliza las funciones de la capa 1 y reproduce la tabla de decisiones con cero movimientos; reglas de la pizarra: jugador arrastrado con velocidad 0 (colocado), tirador movido valorado desde su posición, recorte a la pista, máximo de movimientos; límites conocidos (no se recalculan las curvas ni el frame de decisión; la defensa no se mueve sola).
