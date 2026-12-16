@@ -51,6 +51,19 @@ export function navigate(patch) {
   location.hash = toHash(next);
 }
 
+// Dark by default; the choice is remembered like the board's 2D/2.5D view.
+function mountTheme() {
+  const btn = document.getElementById('themeBtn'), root = document.documentElement;
+  if (!btn) return;
+  const label = () => { btn.textContent = root.dataset.theme === 'light' ? 'Dark mode' : 'Light mode'; };
+  btn.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('ventaja-theme', root.dataset.theme); } catch (e) { /* private mode: not remembered */ }
+    label();
+  });
+  label();
+}
+
 let shown = null;   // the view on screen before this show(); null on the first render
 function show() {
   state = parseHash(location.hash);
@@ -69,6 +82,7 @@ async function start() {
   VIEWS.forEach((v, i) => { modules[v] = loaded[i]; });
   for (const v of VIEWS) modules[v].mount(sections[v]);
   window.addEventListener('hashchange', show);
+  mountTheme();
   show();
 }
 start();
