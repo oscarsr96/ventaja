@@ -17,7 +17,7 @@ Todas las cifras salen de los artefactos del repo (comprobadas el 2026-12-15 con
 
 ## Notas de producción
 
-- **Capturas que hacen falta:** el render 3D del plano 1 ya está (`scripts/video/README.md`); faltan capturas de pantalla de la app para los planos 3–6, 8; la figura 1 ya existe (`docs/figures/curve-shot-179612-1-7.png`).
-- **Comprobar antes de grabar:** que `what_if` y la pizarra den 1.53 → 0.70 para Olinde (`shot-114243-3-108`), y la cifra de Russell en la vista Preguntar.
+- **Capturas:** hechas con `scripts/video/capture.mjs` y `clean-clone.tape` (ver `scripts/video/README.md`): `p3-spissu-board.png`, `p4-taylor-play.mp4` (10,8 s), `p5-olinde-drag.mp4` (6,4 s, 1,532 → 0,700), `p6-ask-breogan.png`, `p6-players-breogan-6-0.png`, `p6-russell-card.png` y `p8-clean-clone.mp4` (36 s, conviene acelerar la espera de carga). La figura 1 es `docs/figures/curve-shot-179612-1-7.png`.
+- **Comprobado (2026-12-16):** Olinde 1,53 → 0,70 en la pizarra; Russell 0,502 con 6-0 s frente a 0,234 de la liga; la app arranca desde un clon limpio de `40b9e73`.
 - **README:** tiene que contar la misma historia; la frase del plano 7 (el coste sube con el reloj) y el enlace al vídeo deben entrar sin pasar de 1 000 palabras.
 - **Subtítulos:** se pueden subir a YouTube en inglés y en español.

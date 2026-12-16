@@ -11,3 +11,13 @@ ffmpeg -framerate 30 -i frames/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 16 pl
 ```
 
 `window.renderAt(seconds)` draws one deterministic frame, so the render does not depend on machine speed. `?cam=<json>` overrides the camera for exploring. The timeline (play, rewind, labels) is the `T` object in `scene.html`. Not part of the package or the CI.
+
+## App captures (shots 3 to 6) and the clean-clone run (shot 8)
+
+```bash
+uv run ventaja app --no-open &                      # the app on :8765
+cd scripts/video && node capture.mjs                # -> captures/: stills and MP4s at 1920x1080
+vhs clean-clone.tape                                # -> captures/p8-clean-clone.mp4 (needs vhs and network)
+```
+
+`capture.mjs` scrubs the possession player frame by frame (Taylor, `shot-179612-1-7`) and drags Olinde (`shot-114243-3-108`) to (-40, -2.5) ft, where the cost falls from 1.53 to 0.70; it prints the cost line so the narration can be checked.
