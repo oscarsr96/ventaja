@@ -27,7 +27,7 @@ uv run pytest             # test suite
 
 ![Advantage curve of a lost moment](docs/figures/curve-shot-179612-1-7.png)
 
-*Kameron Taylor (Valencia): a pass worth 1.41 points was open for 1.6 s and closed 2.2 s before he shot a 1.07.*
+*Kameron Taylor (Valencia): a pass worth 1.41 points was open for 1.6 s and closed 2.2 s before his decision; he then shot a 1.07.*
 
 I checked the method by eye on 20 random possessions as a coach. The decision frame was right in 19 and the ranking of options in 17; the three misses came from the passing-lane rule, which I then changed ([review](docs/review/README.md)).
 

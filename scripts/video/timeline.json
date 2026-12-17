@@ -1,0 +1,154 @@
+{
+  "note": "Single source of the video's timing: scene lengths (seconds) and the narration, sentence by sentence. 'at' pins a sentence's start (seconds from the scene start); the rest are spread by word count. film.mjs records the scenes to these lengths and assemble.mjs builds the silent cut, the teleprompter guide and the subtitles from them.",
+  "fps": 25,
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "3D opening",
+      "dur": 15,
+      "lines": [
+        {
+          "text": "Marco Spissu catches the ball with four seconds on the shot clock, drives and takes a two.",
+          "at": 0.3
+        },
+        {
+          "text": "That shot is worth 0.45 points.",
+          "at": 7.9
+        },
+        {
+          "text": "Miguel González was alone in the corner.",
+          "at": 10.1
+        },
+        {
+          "text": "That pass was worth 1.57.",
+          "at": 12.4
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Why",
+      "dur": 17,
+      "lines": [
+        {
+          "text": "Shot-quality models grade the shot that was taken."
+        },
+        {
+          "text": "As a coach, I care about the shot that wasn't."
+        },
+        {
+          "text": "So I built ventaja, Spanish for advantage:",
+          "at": 7.6
+        },
+        {
+          "text": "it measures the decision, not the shot, and gives coaches a way to see it."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Method",
+      "dur": 31.5,
+      "lines": [
+        {
+          "text": "For each of the 1,351 valued shots in ten tracked ACB games, ventaja finds the decision frame:"
+        },
+        {
+          "text": "the last dribble, or the first touch on a catch."
+        },
+        {
+          "text": "A logistic model, validated leaving one game out, values the shot and every pass the shooter could have made,"
+        },
+        {
+          "text": "discounted by how viable each pass is: passing lane, distance, shot clock."
+        },
+        {
+          "text": "The cost of a decision is how much the best alternative beats the shot."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "The advantage curve",
+      "dur": 27,
+      "lines": [
+        {
+          "text": "But a decision is not a frame. ventaja replays the valuation every 0.2 seconds."
+        },
+        {
+          "text": "Here, a pass worth 1.41 was open for 1.6 seconds, and closed 2.2 seconds before Kameron Taylor decided to shoot."
+        },
+        {
+          "text": "In 36% of shots the advantage had already closed,"
+        },
+        {
+          "text": "and in 208 of the 217 windows that were the shooter's own, he held the ball while it closed."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Live whiteboard",
+      "dur": 19,
+      "lines": [
+        {
+          "text": "Coaches think in positions, so the whiteboard is live. Drag a player and every value recomputes."
+        },
+        {
+          "text": "Move Louis Olinde into the restricted area, and the cost of that decision falls from 1.53 to 0.70."
+        },
+        {
+          "text": "It becomes a teaching tool: where should he have been?"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Just ask",
+      "dur": 24,
+      "lines": [
+        {
+          "text": "And you can just ask. An MCP server exposes six tools to any AI assistant."
+        },
+        {
+          "text": "Who decides worst at Breogán with the clock running out?"
+        },
+        {
+          "text": "DeWayne Russell: 0.50 points lost per shot in the last six seconds, against a league average of 0.23."
+        },
+        {
+          "text": "Every player card sets this beside his season profile from SkillCorner's aggregates."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "Finding",
+      "dur": 17,
+      "lines": [
+        {
+          "text": "One finding surprised me: across the league, decisions get worse as the clock runs down, from 0.16 to 0.23 points."
+        },
+        {
+          "text": "I checked the method against twenty possessions by eye, and changed a rule where the model and I disagreed."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "title": "Open source",
+      "dur": 23,
+      "lines": [
+        {
+          "text": "Limits: ten games, and the defence never reacts on the whiteboard, so every number shows its sample size."
+        },
+        {
+          "text": "It is MIT-licensed, runs from a clean clone with one command, and every constant has a decision record."
+        },
+        {
+          "text": "Next: more games, a defensive version, and a package any team can point at its own tracking data."
+        }
+      ]
+    }
+  ]
+}

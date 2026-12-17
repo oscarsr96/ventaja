@@ -21,3 +21,14 @@ vhs clean-clone.tape                                # -> captures/p8-clean-clone
 ```
 
 `capture.mjs` scrubs the possession player frame by frame (Taylor, `shot-179612-1-7`) and drags Olinde (`shot-114243-3-108`) to (-40, -2.5) ft, where the cost falls from 1.53 to 0.70; it prints the cost line so the narration can be checked.
+
+## The whole video (silent cut, teleprompter guide, subtitles)
+
+```bash
+uv run ventaja app --no-open &                      # the app on :8765, dark theme
+cd scripts/video && node film.mjs                   # scenes 2-8 -> captures/film/ (drawn cursor and highlight rings)
+node assemble.mjs                                   # -> captures/ventaja-video.mp4, ventaja-guide.mp4, ventaja-narration.srt/.txt
+node assemble.mjs captures voice.m4a                # with the recorded narration -> captures/ventaja-final.mp4
+```
+
+`timeline.json` is the single source of the timing: each scene's length and its narration, sentence by sentence. `film.mjs` records each scene to its length from the running app and from the title cards in `cards.html`; `assemble.mjs` joins them with the 3D opening and the clean-clone run, and overlays a teleprompter band (the line to say and the next one) for recording the voice. `SCENES=s3,s5 node film.mjs` re-records only those scenes.
