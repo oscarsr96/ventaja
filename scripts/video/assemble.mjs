@@ -215,4 +215,30 @@ if (VOICE) {
       rec.map((l, i) => `${i + 1}\n${stamp(Math.max(0, l.start - 0.1))} --> ${stamp(Math.min(l.end + 0.3, i + 1 < rec.length ? rec[i + 1].start - 0.15 : len))}\n${l.text}\n`).join("\n"));
   }
   console.log("ventaja-final.mp4" + (fs.existsSync(vl) ? ", ventaja-final.srt" : ""));
+  // the same cut with the narration burnt in as captions, at the recorded times
+  if (fs.existsSync(vl)) {
+    const rec = JSON.parse(fs.readFileSync(vl, "utf8"));
+    const caps = path.join(FILM, "caps");
+    fs.mkdirSync(caps, { recursive: true });
+    const b = await chromium.launch();
+    const pg = await b.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1.2 });
+    await pg.goto("file://" + path.join(HERE, "cards.html"));
+    for (const [i, l] of rec.entries()) {
+      await pg.evaluate((s) => window.cap(s), l.text);
+      await pg.screenshot({ path: path.join(caps, `${String(i).padStart(2, "0")}.png`), omitBackground: true });
+    }
+    await b.close();
+    const ins = ["-i", path.join(CAP, "ventaja-final.mp4")], ch = [];
+    let pv = "0:v";
+    rec.forEach((l, i) => {
+      const end = Math.min(l.end + 0.4, i + 1 < rec.length ? rec[i + 1].start - 0.1 : len);
+      ins.push("-i", path.join(caps, `${String(i).padStart(2, "0")}.png`));
+      const o = i + 1 === rec.length ? "vout" : `c${i}`;
+      ch.push(`[${pv}][${i + 1}:v]overlay=0:0:enable='between(t,${Math.max(0, l.start - 0.15).toFixed(2)},${end.toFixed(2)})'[${o}]`);
+      pv = o;
+    });
+    ff(...ins, "-filter_complex", ch.join(";"), "-map", "[vout]", "-map", "0:a", ...enc, "-c:a", "copy",
+      path.join(CAP, "ventaja-final-captions.mp4"));
+    console.log("ventaja-final-captions.mp4");
+  }
 }
