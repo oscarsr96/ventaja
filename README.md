@@ -1,6 +1,6 @@
 # ventaja
 
-**Measuring the decision, not the shot.** SkillCorner x PySport Analytics Cup 2.0, Liga Endesa ACB 2025-26. Video (2:55): [youtu.be/8UrfYz1XAUA](https://youtu.be/8UrfYz1XAUA)
+**Measuring the decision, not the shot.** SkillCorner x PySport Analytics Cup 2.0, Liga Endesa ACB 2025-26. Video (2:55): [youtu.be/cn3wRO3knok](https://youtu.be/cn3wRO3knok)
 
 Shot-quality models grade the shot that was taken. As a coach, I care about the shot that wasn't: the pass to the open corner, the cutter who was free a second earlier. *ventaja* (Spanish for *advantage*) values every shot against the best alternative the shooter had, follows that advantage along the possession, and gives coaches an app to see it, drag players around and ask questions.
 
