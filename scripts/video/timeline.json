@@ -5,7 +5,7 @@
     {
       "id": "s1",
       "title": "3D opening",
-      "dur": 15,
+      "dur": 15.36,
       "lines": [
         {
           "text": "Marco Spissu catches the ball with four seconds on the shot clock, drives and takes a two.",
@@ -28,7 +28,7 @@
     {
       "id": "s2",
       "title": "Why",
-      "dur": 17,
+      "dur": 16.64,
       "lines": [
         {
           "text": "Shot-quality models grade the shot that was taken."
@@ -48,7 +48,7 @@
     {
       "id": "s3",
       "title": "Method",
-      "dur": 31.5,
+      "dur": 31.45,
       "lines": [
         {
           "text": "For each of the 1,351 valued shots in ten tracked ACB games, ventaja finds the decision frame:"
@@ -70,7 +70,7 @@
     {
       "id": "s4",
       "title": "The advantage curve",
-      "dur": 27,
+      "dur": 27.7,
       "lines": [
         {
           "text": "But a decision is not a frame. ventaja replays the valuation every 0.2 seconds."
@@ -89,7 +89,7 @@
     {
       "id": "s5",
       "title": "Live whiteboard",
-      "dur": 19,
+      "dur": 18.81,
       "lines": [
         {
           "text": "Coaches think in positions, so the whiteboard is live. Drag a player and every value recomputes."
@@ -105,7 +105,7 @@
     {
       "id": "s6",
       "title": "Just ask",
-      "dur": 24,
+      "dur": 23.99,
       "lines": [
         {
           "text": "And you can just ask. An MCP server exposes six tools to any AI assistant."
@@ -124,7 +124,7 @@
     {
       "id": "s7",
       "title": "Finding",
-      "dur": 17,
+      "dur": 16.7,
       "lines": [
         {
           "text": "One finding surprised me: across the league, decisions get worse as the clock runs down, from 0.16 to 0.23 points."
@@ -137,7 +137,7 @@
     {
       "id": "s8",
       "title": "Open source",
-      "dur": 23,
+      "dur": 23.95,
       "lines": [
         {
           "text": "Limits: ten games, and the defence never reacts on the whiteboard, so every number shows its sample size."
@@ -150,5 +150,9 @@
         }
       ]
     }
-  ]
+  ],
+  "voice": {
+    "offset": 1.3,
+    "note": "seconds cut from the start of the voice track; scene lengths follow the recorded narration"
+  }
 }

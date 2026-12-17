@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const CAP = process.argv[2] || path.join(HERE, "captures");
+const CAP = path.resolve(process.argv[2] || path.join(HERE, "captures"));
 const VOICE = process.argv[3];
 const TL = JSON.parse(
   fs.readFileSync(path.join(HERE, "timeline.json"), "utf8"),
@@ -130,17 +130,8 @@ ff(
   ...enc,
   path.join(FILM, "s8.mp4"),
 );
-ff(
-  "-i",
-  path.join(CAP, "plano1-3d.mp4"),
-  "-vf",
-  `fps=${FPS}`,
-  "-t",
-  "15",
-  "-an",
-  ...enc,
-  path.join(FILM, "s1.mp4"),
-);
+ff("-i", path.join(CAP, "plano1-3d.mp4"), "-vf", `fps=${FPS},tpad=stop_mode=clone:stop_duration=5`,
+  "-t", String(TL.scenes[0].dur), "-an", ...enc, path.join(FILM, "s1.mp4"));
 
 // ---- silent cut ----
 const parts = TL.scenes.map((s) => path.join(FILM, `${s.id}.mp4`));
@@ -210,24 +201,18 @@ console.log("ventaja-guide.mp4, ventaja-narration.srt, ventaja-narration.txt");
 
 // ---- with a voice track: mux it (the video is padded with its last frame if the voice runs longer) ----
 if (VOICE) {
-  ff(
-    "-i",
-    video,
-    "-i",
-    VOICE,
-    "-filter_complex",
-    "[0:v]tpad=stop_mode=clone:stop_duration=10[v]",
-    "-map",
-    "[v]",
-    "-map",
-    "1:a",
-    ...enc,
-    "-c:a",
-    "aac",
-    "-b:a",
-    "192k",
-    "-shortest",
-    path.join(CAP, "ventaja-final.mp4"),
-  );
-  console.log("ventaja-final.mp4");
+  // cut the lead-in, clean and level the voice (EBU R128, -16 LUFS for YouTube), fade the tail
+  const off = (TL.voice && TL.voice.offset) || 0;
+  const af = `atrim=start=${off},asetpts=PTS-STARTPTS,highpass=f=80,afftdn=nf=-25,`
+    + `loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,afade=t=out:st=${(len - 1.2).toFixed(2)}:d=1.2`;
+  ff("-i", video, "-i", VOICE, "-filter_complex", `[1:a]${af}[a]`, "-map", "0:v", "-map", "[a]",
+    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", String(len), path.join(CAP, "ventaja-final.mp4"));
+  // subtitles at the recorded times, if the lines were aligned to the voice (voice-lines.json)
+  const vl = path.join(CAP, "voice-lines.json");
+  if (fs.existsSync(vl)) {
+    const rec = JSON.parse(fs.readFileSync(vl, "utf8"));
+    fs.writeFileSync(path.join(CAP, "ventaja-final.srt"),
+      rec.map((l, i) => `${i + 1}\n${stamp(Math.max(0, l.start - 0.1))} --> ${stamp(Math.min(l.end + 0.3, i + 1 < rec.length ? rec[i + 1].start - 0.15 : len))}\n${l.text}\n`).join("\n"));
+  }
+  console.log("ventaja-final.mp4" + (fs.existsSync(vl) ? ", ventaja-final.srt" : ""));
 }
